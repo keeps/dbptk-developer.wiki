@@ -1,0 +1,167 @@
+# How it works
+
+Database preservation toolkit **converts from a source database format to a destination database format**. The format may be a database management system, a preservation format or even plain text.
+
+To retrieve from a source, the application uses an **import module**.
+
+To write to a destination, the application uses an **export module**.
+
+It is the pair composed of an import module and an export module that provides the *conversion* functionality. There are different modules which can be used and even configured to provide a conversion between database formats.
+
+# General usage
+
+The command line application takes a series of arguments, that can be provided in any order. These define the application's behavior.
+
+**Generic usage**: ```dbptk [plugin] <importModule> [import module options] <exportModule> [export module options]```
+
+## How to specify the parameters
+
+This command is generic and cannot be used as is. Here are a list of modifications that must be carried out:
+
+* ```dbptk``` should be replaced with ```java -jar dbptk-app-version.jar```
+* ```[plugin]``` is optional, and should be replaced with [plugin configurations](#plugin) (if any)
+* ```<importModule>``` should be replaced with the import module specification, e.g. ```-i mysql``` or ```--import=postgresql```
+* ```<exportModule>``` should be replaced with the export module specification, e.g. ```-e mysql``` or ```--export=postgresql```
+* ```[import module options]``` should be replaced with parameters to specify the behavior of the import module, e.g. ```--import-username=username --import-password="p4ssw0rd"``` (to specify source database username and password)
+* ```[export module options]``` should be replaced with parameters to specify the behavior of the export module, e.g. ```--export-file=filename.siard --export-compress --export-pretty-xml``` (to specify the SIARD-2 export module behavior)
+
+### Short/long parameter format
+
+Parameters have two interchangeable formats, a longer format for readability (e.g. ```--import-hostname=localhost```) and a short format which is faster to type (e.g. ```-i localhost```). Notice that the difference is the shorter/longer parameter name and the number of short dashes used (there is no distinction in using space character or equal sign to separate parameters).
+
+# Parameters
+
+## For the [plugin] part
+
+    -p, --plugin=plugin.jar    (optional) the file containing a plugin module. Several plugins can be specified, separated by a semi-colon (;)
+
+## Available import modules, for the [import module options] part
+
+**Specify the import module with:** ```-i <module>, --import=module```
+
+Import module: jdbc
+
+    -id, --import-driver=value    (required) the name of the the JDBC driver class. For more info about this refer to the website or the README file
+    -ic, --import-connection=value    (required) the connection url to use in the connection
+
+Import module: microsoft-access
+
+    -if, --import-file=value    (required) path to the Microsoft Access file
+
+Import module: microsoft-sql-server
+
+    -is, --import-server-name=value    (required) the name (host name) of the server
+    -idb, --import-database=value    (required) the name of the database we'll be accessing
+    -iu, --import-username=value    (required) the name of the user to use in the connection
+    -ip, --import-password=value    (required) the password of the user to use in the connection
+    -il, --import-use-integrated-login    (optional) use windows login; by default the SQL Server login is used
+    -ide, --import-disable-encryption    (optional) use to turn off encryption in the connection
+    -iin, --import-instance-name=value    (optional) the name of the instance
+    -ipn, --import-port-number=value    (optional) the port number of the server instance, default is 1433
+
+Import module: mysql
+
+    -ih, --import-hostname=value    (required) the hostname of the MySQL server
+    -idb, --import-database=value    (required) the name of the MySQL database
+    -iu, --import-username=value    (required) the name of the user to use in connection
+    -ip, --import-password=value    (required) the password of the user to use in connection
+    -ipn, --import-port-number=value    (optional) the port that the MySQL server is listening
+
+Import module: oracle
+
+    -is, --import-server-name=value    (required) the name (or IP address) of the Oracle server
+    -idb, --import-database=value    (required) the name of the database to use in the connection
+    -iu, --import-username=value    (required) the name of the user to use in connection
+    -ip, --import-password=value    (required) the password of the user to use in connection
+    -ipn, --import-port-number=value    (required) the port that the Oracle server is listening
+    -ial, --import-accept-license    (optional) declare that you accept OTN License Agreement, which is necessary to use this module
+
+Import module: postgresql
+
+    -ih, --import-hostname=value    (required) the name of the PostgreSQL server host (e.g. localhost)
+    -idb, --import-database=value    (required) the name of the database to connect to
+    -iu, --import-username=value    (required) the name of the user to use in connection
+    -ip, --import-password=value    (required) the password of the user to use in connection
+    -ide, --import-disable-encryption    (optional) use to turn off encryption in the connection
+    -ipn, --import-port-number=value    (optional) the port of where the PostgreSQL server is listening, default is 5432
+
+Import module: siard-1
+
+    -if, --import-file=value    (required) Path to SIARD1 archive file
+
+Import module: siard-2
+
+    -if, --import-file=value    (required) Path to SIARD2 archive file
+
+
+## Available export modules, for the [export module options] part
+
+**Specify the export module with:** ```-e <module>, --export=module```
+
+Export module: jdbc
+
+    -ed, --export-driver=value    (required) the name of the the JDBC driver class. For more info about this refer to the website or the README file
+    -ec, --export-connection=value    (required) the connection url to use in the connection
+
+Export module: list-tables
+
+    -ef, --export-file=value    (required) Path to output file that can be read by SIARD2 export module
+
+Export module: microsoft-sql-server
+
+    -es, --export-server-name=value    (required) the name (host name) of the server
+    -edb, --export-database=value    (required) the name of the database we'll be accessing
+    -eu, --export-username=value    (required) the name of the user to use in the connection
+    -ep, --export-password=value    (required) the password of the user to use in the connection
+    -el, --export-use-integrated-login    (optional) use windows login; by default the SQL Server login is used
+    -ede, --export-disable-encryption    (optional) use to turn off encryption in the connection
+    -ein, --export-instance-name=value    (optional) the name of the instance
+    -epn, --export-port-number=value    (optional) the port number of the server instance, default is 1433
+
+Export module: mysql
+
+    -eh, --export-hostname=value    (required) the hostname of the MySQL server
+    -edb, --export-database=value    (required) the name of the MySQL database
+    -eu, --export-username=value    (required) the name of the user to use in connection
+    -ep, --export-password=value    (required) the password of the user to use in connection
+    -epn, --export-port-number=value    (optional) the port that the MySQL server is listening
+
+Export module: oracle
+
+    -es, --export-server-name=value    (required) the name (or IP address) of the Oracle server
+    -edb, --export-database=value    (required) the name of the database to use in the connection
+    -eu, --export-username=value    (required) the name of the user to use in connection
+    -ep, --export-password=value    (required) the password of the user to use in connection
+    -epn, --export-port-number=value    (required) the port that the Oracle server is listening
+    -eal, --export-accept-license    (optional) declare that you accept OTN License Agreement, which is necessary to use this module
+    -esc, --export-source-schema=value    (optional) the name of the source schema to export to the Oracle database. A schema with this name must exist in the Oracle database and it must be the default tablespace for the specified user. If omitted, the name of the first schema will be used
+
+Export module: postgresql
+
+    -eh, --export-hostname=value    (required) the name of the PostgreSQL server host (e.g. localhost)
+    -edb, --export-database=value    (required) the name of the database to connect to
+    -eu, --export-username=value    (required) the name of the user to use in connection
+    -ep, --export-password=value    (required) the password of the user to use in connection
+    -ede, --export-disable-encryption    (optional) use to turn off encryption in the connection
+    -epn, --export-port-number=value    (optional) the port of where the PostgreSQL server is listening, default is 5432
+
+Export module: siard-1
+
+    -ef, --export-file=value    (required) Path to SIARD1 archive file
+    -ec, --export-compress    (optional) use to compress the SIARD1 archive file with deflate method
+    -ep, --export-pretty-xml    (optional) write human-readable XML
+    -etf, --export-table-filter=value    (optional) file with the list of tables that should be exported (this file can be created by the list-tables export module).
+
+Export module: siard-2
+
+    -ef, --export-file=value    (required) Path to SIARD2 archive file
+    -ec, --export-compress    (optional) use to compress the SIARD2 archive file with deflate method
+    -ep, --export-pretty-xml    (optional) write human-readable XML
+    -etf, --export-table-filter=value    (optional) file with the list of tables that should be exported (this file can be created by the list-tables export module).
+
+Export module: siard-dk
+
+    -ef, --export-folder=value    (required) Path to SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.[1-9][0-9]
+    -eai, --export-archiveIndex=value    (optional) Path to archiveIndex.xml input file
+    -eci, --export-contextDocumentationIndex=value    (optional) Path to contextDocumentationIndex.xml input file
+    -ecf, --export-contextDocumentationFolder=value    (optional) Path to contextDocumentation folder which should contain the context documentation for the archive

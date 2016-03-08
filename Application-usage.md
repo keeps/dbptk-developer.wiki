@@ -12,11 +12,11 @@ It is the pair composed of an import module and an export module that provides t
 
 The command line application takes a series of arguments, that can be provided in any order. These define the application's behavior.
 
-**Generic usage**: ```dbptk [plugin] <importModule> [import module options] <exportModule> [export module options]```
+**General usage**: ```dbptk [plugin] <importModule> [import module options] <exportModule> [export module options]```
 
 ## How to specify the parameters
 
-This command is generic and cannot be used as is. Here are a list of modifications that must be carried out:
+The *general use* command is generic and cannot be used as is. Here are a list of modifications that must be carried out:
 
 * ```dbptk``` should be replaced with ```java -jar dbptk-app-version.jar```
 * ```[plugin]``` is optional, and should be replaced with [plugin configurations](#plugin) (if any)

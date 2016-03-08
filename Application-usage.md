@@ -19,9 +19,9 @@ The command line application takes a series of arguments, that can be provided i
 The *general use* command is generic and cannot be used as is. Here are a list of modifications that must be carried out:
 
 * ```dbptk``` should be replaced with ```java -jar dbptk-app-version.jar```
-* ```[plugin]``` is optional, and should be replaced with [plugin configurations](#plugin) (if any)
-* ```<importModule>``` should be replaced with the import module specification, e.g. ```-i mysql``` or ```--import=postgresql```
-* ```<exportModule>``` should be replaced with the export module specification, e.g. ```-e mysql``` or ```--export=postgresql```
+* ```[plugin]``` is optional, and should be replaced with [plugin configurations](#for-the-plugin-part) (if any)
+* ```<importModule>``` should be replaced with the [import module specification](#available-import-modules-for-the-import-module-options-part), e.g. ```-i mysql``` or ```--import=postgresql```
+* ```<exportModule>``` should be replaced with the [export module specification](#available-export-modules-for-the-export-module-options-part), e.g. ```-e mysql``` or ```--export=postgresql```
 * ```[import module options]``` should be replaced with parameters to specify the behavior of the import module, e.g. ```--import-username=username --import-password="p4ssw0rd"``` (to specify source database username and password)
 * ```[export module options]``` should be replaced with parameters to specify the behavior of the export module, e.g. ```--export-file=filename.siard --export-compress --export-pretty-xml``` (to specify the SIARD-2 export module behavior)
 

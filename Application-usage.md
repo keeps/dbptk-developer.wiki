@@ -93,6 +93,11 @@ Import module: siard-2
 
     -if, --import-file=value    (required) Path to SIARD2 archive file
 
+Import module: siard-dk
+
+    -if, --import-folder=value    (required) Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed.
+    -ias, --import-as-schema=value    (required) Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo'
+
 
 ## Available export modules, for the [export module options] part
 
@@ -176,6 +181,7 @@ Export module: siard-2
 Export module: siard-dk
 
     -ef, --export-folder=value    (required) Path to SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.[1-9][0-9]
+    -etf, --export-table-filter=value    (optional) file with the list of tables that should be exported (this file can be created by the list-tables export module).
     -eai, --export-archiveIndex=value    (optional) Path to archiveIndex.xml input file
     -eci, --export-contextDocumentationIndex=value    (optional) Path to contextDocumentationIndex.xml input file
     -ecf, --export-contextDocumentationFolder=value    (optional) Path to contextDocumentation folder which should contain the context documentation for the archive

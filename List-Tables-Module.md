@@ -4,7 +4,7 @@ This module is used together with SIARD-1 and SIARD-2 modules to control which s
 
 ### How to use
 
-Assuming you read the [Application usage](https://github.com/keeps/db-preservation-toolkit/wiki/Application-usage):
+Using the information present in the [Application usage](https://github.com/keeps/db-preservation-toolkit/wiki/Application-usage):
 
 * Use DBMS import module and List tables export module;
 * List tables export module should produce the file that was specified in the command line parameter;

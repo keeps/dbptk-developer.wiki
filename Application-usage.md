@@ -103,6 +103,13 @@ Import module: siard-dk
 
 **Specify the export module with:** ```-e <module>, --export=module```
 
+Export module: Solr
+    -eh, --export-hostname=value    (optional) Solr Cloud server hostname or address
+    -ep, --export-port=value    (optional) Solr Cloud server port
+    -ezh, --export-zookeeper-hostname=value    (optional) Zookeeper server hostname or address
+    -ezp, --export-zookeeper-port=value    (optional) Zookeeper server port
+
+
 Export module: jdbc
 
     -ed, --export-driver=value    (required) the name of the the JDBC driver class. For more info about this refer to the website or the README file

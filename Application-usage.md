@@ -103,7 +103,8 @@ Import module: siard-dk
 
 **Specify the export module with:** ```-e <module>, --export=module```
 
-Export module: Solr
+Export module: solr
+
     -eh, --export-hostname=value    (optional) Solr Cloud server hostname or address
     -ep, --export-port=value    (optional) Solr Cloud server port
     -ezh, --export-zookeeper-hostname=value    (optional) Zookeeper server hostname or address

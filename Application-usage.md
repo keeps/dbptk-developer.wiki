@@ -12,13 +12,15 @@ It is the pair composed of an import module and an export module that provides t
 
 The command line application takes a series of arguments, that can be provided in any order. These define the application's behavior.
 
-**General usage**: ```dbptk [plugin] <importModule> [import module options] <exportModule> [export module options]```
+**General usage**: ```java [properties] -jar dbptk-app-x.y.z.jar [plugin] <importModule> [import module options] <exportModule> [export module options]```
 
 ## How to specify the parameters
 
 The *general use* command is generic and cannot be used as is. Here are a list of modifications that must be carried out:
 
-* ```dbptk``` should be replaced with ```java -jar dbptk-app-version.jar```
+* ```java``` is the java command, the full path may also be used
+* ```[properties]``` may be omitted or replaced with special configurations that influence the conversion([more details](#for-the-properties-part))
+* ```-jar dbptk-app-x.y.z.jar``` tells java to execute the `dbptk-app-x.y.z.jar` file (the file name must be adjusted to match the one you have)
 * ```[plugin]``` is optional, and should be replaced with [plugin configurations](#for-the-plugin-part) (if any)
 * ```<importModule>``` should be replaced with the [import module specification](#available-import-modules-for-the-import-module-options-part), e.g. ```-i mysql``` or ```--import=postgresql```
 * ```<exportModule>``` should be replaced with the [export module specification](#available-export-modules-for-the-export-module-options-part), e.g. ```-e mysql``` or ```--export=postgresql```
@@ -196,3 +198,35 @@ Export module: siard-dk
     -eai, --export-archiveIndex=value    (optional) Path to archiveIndex.xml input file
     -eci, --export-contextDocumentationIndex=value    (optional) Path to contextDocumentationIndex.xml input file
     -ecf, --export-contextDocumentationFolder=value    (optional) Path to contextDocumentation folder which should contain the context documentation for the archive
+
+# For the [properties] part
+
+Several properties are available to modify specific conversion behaviour. You can consider them as knobs that can be turned to fine-tune the conversion.
+
+The properties have a format like `part1.part2.part3`, with multiple lower-case parts separated by dots. All properties have a corresponding environment variable, like `PART1_PART2_PART3` (corresponding to the previous example), with the same parts in upper-case and separated by underscores.
+
+Properties are added to the command line like this:
+
+```
+... -Dpart1.part2.part3=value -Danother.property=othervalue ...
+```
+
+Note: in windows, each property and value pair must be enclosed in `"`, example `... "-Dpart1.part2.part3=value" ...`
+
+If both the environment variable and the property are set, the property is used.
+
+For simplicity, only the properties will be described, and the environment variables can be derived from those by using upper-cased letters and replacing the dots with underscores (as described above).
+
+## Available properties
+
+### Fetch size
+
+Controls the amount of rows that are retrieved from the database and stored in memory at once. 
+
+* `dbptk.jdbc.fetchsize.default` (Integer) - the first fetch size to try (default: 0, which means "use the default value suggested/calculated by the driver")
+* `dbptk.jdbc.fetchsize.small` (Integer) - the second fetch size to try, in case the first one caused an issue (default: 10)
+* `dbptk.jdbc.fetchsize.minimum` (Integer) - the last fetch size to try, in case the second one also caused an issue. This is the last try before giving up on fetching information from this table (default: 1)
+
+Setting `dbptk.jdbc.fetchsize.default` to 1 fetches one row at a time, using minimal memory during the conversion but taking longer to convert the database.
+
+For more details check https://github.com/keeps/db-preservation-toolkit/pull/292

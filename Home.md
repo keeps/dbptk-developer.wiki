@@ -8,3 +8,5 @@ Featured topics:
   * [List tables module use case](https://github.com/keeps/db-preservation-toolkit/wiki/List-Tables-Module)
 
 * [Roundtrip testing dbptk using SIARD](https://github.com/keeps/db-preservation-toolkit/wiki/Roundtrip-testing-dbptk-using-SIARD)
+
+* [Troubleshooting](https://github.com/keeps/db-preservation-toolkit/wiki/Troubleshooting)

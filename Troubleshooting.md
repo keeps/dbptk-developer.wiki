@@ -1,5 +1,7 @@
 This page describes well-known problems and their solutions.
 
+Details about the errors are not shown on the command line and are instead written to the log file, named `dbptk-app.log.txt` (located in the same folder as the DBPTK jar file). Please open the log file and locate the detailed error messages, as those details may be essential to find a solution on this page.
+
 Other issues can be found / reported at [https://github.com/keeps/db-preservation-toolkit/issues](https://github.com/keeps/db-preservation-toolkit/issues).
 
 ***
@@ -60,3 +62,11 @@ This may also indicate that the database is corrupted, in which case the DBPTK m
 ### Problems importing from Microsoft Access
 
 In order to extract DB structures we need to have access to the internal database table `Msysrelationships`. You need to perform some hacking over the DBMS and this is version dependent. Please follow the instructions described on Microsoft's white paper, which explains how to do this for all Microsoft Access versions: ["Preparing a Microsoft Access Database for Migration"](http://rawgithub.com/keeps/db-preservation-toolkit/master/doc/Preparing_MSAccess_for_Migration.pdf).
+
+#### Log message: `net.ucanaccess.jdbc.UcanaccessSQLException: UCAExc:::4.0.1 Decoding not supported.  Please choose a CodecProvider which supports reading the current database encoding.`
+
+This happens when the MS Access database is password protected, but no password was provided. Information on how to provide the password in the command line arguments may be found in the [Application Usage](Application-usage) page.
+
+#### Log message: `net.ucanaccess.jdbc.UcanaccessSQLException: UCAExc:::4.0.1 Incorrect password provided`
+
+This happens when the password provided via command line was incorrect. You can try to provide the password between `" "` to avoid problems related to using characters with special meaning in the command line (note that if you do this and your password includes the character `"`, you need to enter it as `\"`).

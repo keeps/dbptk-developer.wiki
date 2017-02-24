@@ -49,6 +49,7 @@ Import module: jdbc
 Import module: microsoft-access
 
     -if, --import-file=value    (required) path to the Microsoft Access file
+    -ip, --import-password=value    (optional) password to the Microsoft Access file
 
 Import module: microsoft-sql-server
 

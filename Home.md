@@ -10,3 +10,5 @@ Featured topics:
 * [Roundtrip testing dbptk using SIARD](https://github.com/keeps/db-preservation-toolkit/wiki/Roundtrip-testing-dbptk-using-SIARD)
 
 * [Troubleshooting](https://github.com/keeps/db-preservation-toolkit/wiki/Troubleshooting)
+
+* [Database Preservation Toolkit and Database Visualization Toolkit logos](Logos)

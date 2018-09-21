@@ -6,5 +6,5 @@ All rights reserved. No part of this publication may be reproduced, distributed,
 KEEP SOLUTIONS, LDA.
 Rua Rosalvo de Almeida, nº 5
 4710-429 Braga, Portugal
-W http://www.keep.pt E info@keep.pt 
+W www.keep.pt E info@keep.pt 
 ```

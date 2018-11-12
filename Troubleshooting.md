@@ -70,3 +70,28 @@ This happens when the MS Access database is password protected, but no password 
 #### Log message: `net.ucanaccess.jdbc.UcanaccessSQLException: UCAExc:::4.0.1 Incorrect password provided`
 
 This happens when the password provided via command line was incorrect. You can try to provide the password between `" "` to avoid problems related to using characters with special meaning in the command line (note that if you do this and your password includes the character `"`, you need to enter it as `\"`).
+
+***
+
+### Use windows integrated login to convert MS SQL database
+
+1. Download the Microsoft JDBC Driver for SQL Server at https://www.microsoft.com/en-us/download/confirmation.aspx?id=11774
+
+2. After installing the JDBC driver make sure to copy sqljdbc_auth.dll into the ./bin directory of the installed version of java.
+
+3. Run DBPTK:
+```
+java "-Dfile.encoding=UTF-8" "-Djavax.net.ssl.trustStore" \
+     -jar dbptk-app-2.0.0.jar \
+     -i microsoft-sql-server \
+     --import-server-name=[server name went here] \
+     --import-database=CTS \
+     --import-username=[windows admin username went here] \
+     --import-use-integrated-login \
+     --import-password=[password went here] \
+     -e siard-2 -ep -ef filename.siard
+```
+
+This happens because the Microsoft SQL Server JDBC driver that the project uses has not been updated in a while. More information on this: https://github.com/keeps/db-preservation-toolkit/issues/337
+
+Thanks to [@brianmatthewthomas](https://github.com/brianmatthewthomas) for finding a solution to connect to SQL Server using integrated login. Original issue at https://github.com/keeps/db-preservation-toolkit/issues/336

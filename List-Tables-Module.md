@@ -9,7 +9,7 @@ Using the information present in the [Application usage](https://github.com/keep
 * Use DBMS import module and List tables export module. Example for the mysql *sakila* demo database:
 
 ```
-  java -jar dbptk-app.jar --import=mysql import-hostname=127.0.0.1 --import-database=sakila --import-username=the_user --import-password=the_password --export=list-tables --export-file=table_list_file_name
+  java -jar dbptk-app.jar --import=mysql --import-hostname=127.0.0.1 --import-database=sakila --import-username=the_user --import-password=the_password --export=list-tables --export-file=table_list_file_name
 ```
 
 * List tables export module will produce the file that was specified in the command line parameter (in the previous example it would be named `table_list_file_name`). This file contains a list of schemas, tables and columns contained in the database, one per line. Example:

@@ -6,13 +6,15 @@ To retrieve from a source, the application uses an **import module**.
 
 To write to a destination, the application uses an **export module**.
 
+To perform any intermediate actions, the application may use one or more **filter modules**.
+
 It is the pair composed of an import module and an export module that provides the *conversion* functionality. There are different modules which can be used and even configured to provide a conversion between database formats.
 
 # General usage
 
 The command line application takes a series of arguments, that can be provided in any order. These define the application's behavior.
 
-**General usage**: ```java [properties] -jar dbptk-app-x.y.z.jar [plugin] <importModule> [import module options] <exportModule> [export module options]```
+**General usage**: ```java [properties] -jar dbptk-app-x.y.z.jar [plugin] <importModule> [import module options] <exportModule> [export module options] [<filterModule(s)> [filter module options]]```
 
 ## How to specify the parameters
 
@@ -24,8 +26,10 @@ The *general use* command is generic and cannot be used as is. Here are a list o
 * ```[plugin]``` is optional, and should be replaced with [plugin configurations](#for-the-plugin-part) (if any)
 * ```<importModule>``` should be replaced with the [import module specification](#available-import-modules-for-the-import-module-options-part), e.g. ```-i mysql``` or ```--import=postgresql```
 * ```<exportModule>``` should be replaced with the [export module specification](#available-export-modules-for-the-export-module-options-part), e.g. ```-e mysql``` or ```--export=postgresql```
+* ```<filterModule(s)>``` should be replaced with a list of [filter module specifications](#available-filter-modules-for-the-filter-module-options-part) separated by ',' with no spaces, e.g. ```-f external-lobs``` or ```--filter=external-lobs,external-lobs```
 * ```[import module options]``` should be replaced with parameters to specify the behavior of the import module, e.g. ```--import-username=username --import-password="p4ssw0rd"``` (to specify source database username and password)
 * ```[export module options]``` should be replaced with parameters to specify the behavior of the export module, e.g. ```--export-file=filename.siard --export-compress --export-pretty-xml``` (to specify the SIARD-2 export module behavior)
+* ```[filter module options]``` should be replaced with parameters to specify the behavior of the filter module(s). As there can be multiple filters declared, these parameters should contain the index of the filter they refer to in the list (even if this list is composed of only one element), e.g. ```--filter1-reference-type file-system --filter1-column-list list.txt``` (to specify the external lobs filter module behavior)
 
 ### Short/long parameter format
 
@@ -199,6 +203,15 @@ Export module: siard-dk
     -eai, --export-archiveIndex=value    (optional) Path to archiveIndex.xml input file
     -eci, --export-contextDocumentationIndex=value    (optional) Path to contextDocumentationIndex.xml input file
     -ecf, --export-contextDocumentationFolder=value    (optional) Path to contextDocumentation folder which should contain the context documentation for the archive
+
+
+## Available filter modules, for the [filter module options] part
+
+**Specify the filter module(s) with:** ```-f <module(s)>, --filter=module(s)```
+
+Filter module: external-lobs
+
+- Refer to [External LOBs Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/External-LOBs-Filter-Module)
 
 # For the [properties] part
 

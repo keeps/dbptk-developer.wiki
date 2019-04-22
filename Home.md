@@ -6,6 +6,7 @@ Featured topics:
 
 * [Application usage](Application-usage)
   * [List tables module use case](https://github.com/keeps/db-preservation-toolkit/wiki/List-Tables-Module)
+  * [External LOBs Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/External-LOBs-Filter-Module)
 
 * [Roundtrip testing dbptk using SIARD](https://github.com/keeps/db-preservation-toolkit/wiki/Roundtrip-testing-dbptk-using-SIARD)
 

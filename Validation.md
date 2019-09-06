@@ -3,7 +3,7 @@
 
 ***
 
-Since version 2.5 this app supports validating a SIARD against its specification and also a set of additional checks defined below.
+Since version 2.6 this app supports validating a SIARD against its specification and also a set of additional checks defined below.
 
 Currently supported SIARD versions:
 * SIARD 2.1

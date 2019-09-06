@@ -10,6 +10,6 @@ Currently supported SIARD versions:
 
 ## Additional checks
 
-| Id            | Description   |
-| ------------- | ------------- |
-| A_5.17-1-1    | Check if user name is unique |
+| Id             | Description   |
+| :------------- | :------------- |
+| A_5.17-1-1     | Check if user name is unique |

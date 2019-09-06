@@ -4,8 +4,6 @@ Usage:
 
 ``dbptk validate --import-file <path-to-siard> [-r <path_to_report> -udt <path_to_allowed_udt>]``
 
--r and -udt are optional parameters
-
 ***
 
 Since version 2.6 this app supports validating a SIARD against its specification and also a set of additional checks defined below.

@@ -1,8 +1,12 @@
-**This page is under construction**
-
 Usage:
 
-``dbptk validate --import-file <path-to-siard> [-r <path_to_report> -udt <path_to_allowed_udt>]``
+``dbptk validate --import-file <path-to-siard> [-r <path_to_report> -a <path_to_allowed_types>]``
+
+| Option             | Description   |
+| :------------- | :------------- |
+| --import-file value     | SIARD file to be validated |
+| --report  value   | File where the validation report will be saved |
+| --allowed value    | File with allowed data types for the categories UDT or distinct, one per line. |
 
 ***
 
@@ -16,8 +20,6 @@ Currently supported SIARD versions:
 | Id             | Description   |
 | :------------- | :------------- |
 | A_P_4.3-10     | Examining whether the number of rows in the header correspond to the actual number of rows in Content |
-| A_T_6.0-1-1    | Count the number of missing values for each foreign key |
-| A_T_6.0-1-2    | Validate data type content against the type definition |
 |A_M_5.1-1-3     | Check if the description element exists, has 3 or more characters and is not composed of blanks|
 |A_M_5.1-1-5     | Check if the archiverContact element exists, has 3 or more characters and is not composed of blanks|
 |A_M_5.1-1-7     | Check if the dataOriginTimespan element exists, has 3 or more characters and is not composed of blanks|
@@ -66,3 +68,5 @@ Currently supported SIARD versions:
 |A_M_5.19-1-4     | Check if privilege grantee is a valid user or a valid role|
 |A_M_5.19-1-5     | Check if privilege option is "ADMIN", "GRANT" or empty |
 |A_M_5.19-1-6     | Check if privilege description element exists, has 3 or more characters and is not composed of blanks|
+| A_T_6.0-1-1    | Count the number of missing values for each foreign key |
+| A_T_6.0-1-2    | Validate data type content against the type definition |

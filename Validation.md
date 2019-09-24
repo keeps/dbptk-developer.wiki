@@ -55,8 +55,8 @@ Currently supported SIARD versions:
 |A_M_5.14-1-5     | Check if the view description element exists, has 3 or more characters and is not composed of blanks|
 |A_M_5.15-1-1     | Check if routine name is unique|
 |A_M_5.15-1-2     | Check if the routine description element exists, has 3 or more characters and is not composed of blanks|
-|A_M_5.17-1-1     | Check if parameter name is unique|
-|A_M_5.17-1-2     | Check if the parameter description element exists, has 3 or more characters and is not composed of blanks|
+|A_M_5.16-1-1     | Check if parameter name is unique|
+|A_M_5.16-1-8     | Check if the parameter description element exists, has 3 or more characters and is not composed of blanks|
 |A_M_5.17-1-1     | Check if user name is unique|
 |A_M_5.17-1-2     | Check if the user description element exists, has 3 or more characters and is not composed of blanks|
 |A_M_5.18-1-1     | Check if role name is unique|

@@ -250,3 +250,14 @@ Controls the amount of rows that are retrieved from the database and stored in m
 Setting `dbptk.jdbc.fetchsize.default` to 1 fetches one row at a time, using minimal memory during the conversion but taking longer to convert the database.
 
 For more details check https://github.com/keeps/db-preservation-toolkit/pull/292
+
+### SSH Port range
+
+Controls the open port search range by defining the minimum and maximum value to search for.
+* `dbptk.ssh.port.findmin` (Integer) - the minimum value to included (default: 1024)
+* `dbptk.ssh.port.findmax` (Integer) - the maximum value to included (default: 49151)
+
+### MapDB options
+
+Controls the location of the directory where to save the off-heap file (depending on the size of the SIARD file this off-heap file can grow substantially)
+* `dbptk.memory.dir` (String) - the directory path for the off-heap file storage (default: an hidden folder named dbptk under your $HOME directory)

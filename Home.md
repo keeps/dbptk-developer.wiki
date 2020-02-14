@@ -5,7 +5,7 @@ Featured topics:
 * [Contributing to DBPTK](https://github.com/keeps/db-preservation-toolkit/blob/master/.github/contributing.md)
 
 * [Application usage](Application-usage)
-  * [List tables module use case](https://github.com/keeps/db-preservation-toolkit/wiki/List-Tables-Module)
+  * [Import Module - former list tables](https://github.com/keeps/db-preservation-toolkit/wiki/Import-Config-Module)
   * [External LOBs Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/External-LOBs-Filter-Module)
   * [SIARD Validator](https://github.com/keeps/db-preservation-toolkit/wiki/Validation)
 

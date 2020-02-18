@@ -101,4 +101,4 @@ This section has options to ignore a set of DBMS-related information. By default
 
 ## Example
 
-An example of a import-config module can be consulted [here](https://google.com).
+Examples of import-config module files can be consulted [here](https://github.com/keeps/db-preservation-toolkit/tree/master/examples).

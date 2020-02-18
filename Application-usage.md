@@ -251,6 +251,13 @@ Setting `dbptk.jdbc.fetchsize.default` to 1 fetches one row at a time, using min
 
 For more details check https://github.com/keeps/db-preservation-toolkit/pull/292
 
+#### Oracle
+Controls the amount of LOB that is prefetch for each row retrieved from the database and stored in memory at once.
+
+* `dbptk.jdbc.oracle.lobPrefetchSize` (Integer) - This property allows to configure how much of the LOB data is fetched the first time is requested (default: 4000)
+
+For more details check https://github.com/keeps/db-preservation-toolkit/issues/437
+
 ### SSH Port range
 
 Controls the open port search range by defining the minimum and maximum value to search for.
@@ -261,3 +268,12 @@ Controls the open port search range by defining the minimum and maximum value to
 
 Controls the location of the directory where to save the off-heap file (depending on the size of the SIARD file this off-heap file can grow substantially)
 * `dbptk.memory.dir` (String) - the directory path for the off-heap file storage (default: an hidden folder named dbptk under your $HOME directory)
+
+### Timezone options
+
+Controls the timestamp field handling from the Java. 
+
+* `user.timezone=GMT` - tells Java not to do any unexpected conversions when handling the timestamp fields
+
+
+Thanks to [@ateras](https://github.com/ateras)

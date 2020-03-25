@@ -7,6 +7,7 @@ Featured topics:
 * [Application usage](Application-usage)
   * [Import Module - former list tables](https://github.com/keeps/db-preservation-toolkit/wiki/Import-Config-Module)
   * [External LOBs Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Import-Config-Module#external-lobs)
+  * [Merkle Tree Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Merkle-Tree-Filter-Module)
   * [SIARD Validator](https://github.com/keeps/db-preservation-toolkit/wiki/Validation)
 
 * [Roundtrip testing dbptk using SIARD](https://github.com/keeps/db-preservation-toolkit/wiki/Roundtrip-testing-dbptk-using-SIARD)

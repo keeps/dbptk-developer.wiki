@@ -100,6 +100,26 @@ This section allows to configure a set of queries that will behave as a material
           - name: actor
           (...)
 
+##### Variables
+
+As for DBPTK Developer version 2.8.0 it is now possible to define variables inside the import-config module that can be translated through arguments passed via command line. For instance, lets define the variables START_DATE and END_DATE in the import-config YAML file. Bellow you can find an example of how to do it.
+
+    schemas:
+      sakila:
+        tables:
+          - name: "actor"
+            columns:
+            - name: "first_name"
+            - name: "last_name"
+            where: "last_update between '{{START_DATE}}' and '{{END_DATE}}'"
+            sortBy: "actor_id ASC"
+        (...)
+
+In order to substitute the variable with the actual values use the following command:
+
+``dbptk migrate -i import-config -if <path> -ip START_DATE:2011/02/25;END_DATE:2011/02/25 -e siard-2 -ef <path>``
+
+
 ### Ignore section
 
 This section has options to ignore a set of DBMS-related information. By default none is ignored. The example bellow list all the DBMS-related information that can be ignored.

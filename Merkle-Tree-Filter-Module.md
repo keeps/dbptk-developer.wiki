@@ -2,6 +2,8 @@
 
 In cryptography and computer science, a hash tree or Merkle tree is a tree in which every leaf node is labelled with the cryptographic hash of a data block, and every non-leaf node is labelled with the hash of the labels of its child nodes. Hash trees allow efficient and secure verification of the contents of large data structures. Hash trees are a generalization of hash lists and hash chains. [Wikipedia](https://en.wikipedia.org/wiki/Merkle_tree).
 
+[[images/merkle-tree-filter/merkle-tree-process.svg|Merkle Tree]]
+
 ## Use Case
 
 This filter module is used to generate a hash which represents the content of large data structures. This process aims to fulfill the requirement of completeness and correctness of the archival process, i.e. to ensure that no message is lost (not archived or not correctly archived).

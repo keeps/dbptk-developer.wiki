@@ -83,6 +83,26 @@ Bellow you can find an example of how to configure a column to be ignored.
             sortBy: "actor_id ASC"
         (...)
 
+##### Inventory Filter
+
+Unlike the previous module, by default, all columns are disabled for the extraction of the DB records, and the user must indicate which columns must be marked to the filter can proceed with their extraction. For that just mark the desired columns with the property inventory to true.
+
+Bellow you can find an example of how to configure a column to be extracted.
+
+    schemas:
+      sakila:
+        tables:
+          - name: "actor"
+            columns:
+            - name: "actor_id"
+            - name: "first_name"
+              inventory: true
+            - name: "last_name"
+              inventory: true
+            - name: "last_update"
+            where: "last_update between '2011/02/25' and '2011/02/27'"
+            sortBy: "actor_id ASC"
+        (...)
 
 #### Advanced configuration
 

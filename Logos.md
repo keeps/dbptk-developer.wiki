@@ -12,4 +12,4 @@ Darker version: [small](logos/dbptk/dbptk_horizontal_black_small.png), [medium](
 
 [[logos/dbptk/dbptk_vertical_black_small.png]]
 
-Darker version: [small](logos/dbptk/dbptk_vertical_black_small.png), [medium](logos/dbptk/dbptk_vertical_black_medium.png), [large](logos/dbptk/dbptk_vertical_black_large.png). Lighter version: [small](logos/dbvtk/dbvtk_vertical_white_small.png), [medium](logos/dbvtk/dbvtk_vertical_white_medium.png), [large](logos/dbvtk/dbvtk_vertical_white_large.png).
+Darker version: [small](logos/dbptk/dbptk_vertical_black_small.png), [medium](logos/dbptk/dbptk_vertical_black_medium.png), [large](logos/dbptk/dbptk_vertical_black_large.png). Lighter version: [small](logos/dbptk/dbptk_vertical_white_small.png), [medium](logos/dbptk/dbptk_vertical_white_medium.png), [large](logos/dbptk/dbptk_vertical_white_large.png).

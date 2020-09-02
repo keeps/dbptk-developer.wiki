@@ -80,6 +80,8 @@ Bellow you can find an example of how to configure a column to be interpreted as
                 accessMethod: "file-system"
             (...)
 
+For more information refer to External LOBs Filter Module [page](https://github.com/keeps/dbptk-developer/wiki/External-LOBs-Filter-Module).
+
 ##### Merkle Tree Filter
 
 By default every column is used in the calculation of the Merkle tree hash, although the user have the ability to choose which columns should be used for the Merkle tree calculation. For that just mark the desired columns with the property merkle to false.

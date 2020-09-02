@@ -1,52 +1,65 @@
-## External LOBs Filter Module use case
+# External LOBs Filter Module 
 
-This filter module is used between import and export modules to retrieve external LOBs that are references by columns ion the database.
+## Use case
 
-### How to use
+This filter module is used to fetch and save a LOB that is stored outside the DBMS environment.
 
-Using the information present in the [Application usage](https://github.com/keeps/db-preservation-toolkit/wiki/Application-usage):
+## How to configure
 
-* Use any import and export modules supported and the external-lobs filter module. Example:
+External LOBs filter module configuration is bounded to Import Config module. For each column you have that is an external LOB reference you should configure as shown in the example bellow:
 
-```
-  java -jar dbptk-app.jar --import mysql --import-hostname 127.0.0.1 --import-database the_db --import-username the_user --import-password the_password --export siard-2 --export-file the_siard_file.siard --filter external-lobs --filter1-reference-type file-system --filter1-column-list the_list_file.txt --filter1-base-path /base/path
-```
+    schemas:
+      sakila:
+        tables:
+          - name: "table_with_external_lobs"
+            columns:
+            (...)
+            - name: "column_reference"
+              externalLOB:
+                basePath: "<replace_by_the_base_path>"
+                accessMethod: "<replace_by_the_file_system_type"
+            (...)
 
-* In the example above, the referenced file 'the_list_file.txt' which contains the list of columns that point to external LOBs should obey the following syntax (same as the file exported from the list tables module):
+For more information please refer to [Import Config module wiki](https://github.com/keeps/dbptk-developer/wiki/Import-Config-Module#external-lobs) page.
 
-```
-schema_name.table_name{column_name;other_column_name;}
-schema_name.other_table_name{another_column_name;}
-```
+## How to use
 
-### Available reference type strategies
+The filter can be invoked without the need to add parameters.
 
+``dbptk migrate -i import-config [args] -e [export-module] [args] -f external-lobs``
+
+## Available reference type strategies
 
 #### Local File System
 
-Name: file-system
+Used when LOBs referenced in the database are present on local file system.
 
-Used when LOBs referenced in the database are present on local file system
+    schemas:
+      sakila:
+        tables:
+          - name: "table_with_external_lobs"
+            columns:
+            (...)
+            - name: "column_reference"
+              externalLOB:
+                basePath: ""
+                accessMethod: "file-system"
+            (...)
 
-```
--f<n>cl, --filter<n>-column-list=value    (required) file with the list of columns that refer to external LOBs 
--f<n>t, --filter<n>-reference-type=value    (required) type of the references found in the listed columns
--f<n>bp, --filter<n>-base-path=value    (optional) base path to use in case columns contain relative paths
-```
+#### Remote file system
 
-Example:
+Used when LOBs referenced in the database is in a remote accessible location
 
-```
-  java -jar dbptk-app.jar --import mysql --import-hostname 127.0.0.1 --import-database the_db --import-username the_user --import-password the_password --export siard-2 --export-file the_siard_file.siard --filter external-lobs --filter1-reference-type file-system --filter1-column-list the_list_file.txt --filter1-base-path /base/path
-```
+    schemas:
+      sakila:
+        tables:
+          - name: "table_with_external_lobs"
+            columns:
+            (...)
+            - name: "column_reference"
+              externalLOB:
+                basePath: ""
+                accessMethod: "ssh-system"
+            (...)
 
------
-
-#### Dev notes:
-
-* If the database has more than one type of reference to external lobs, this filter can be invoked more than once, with different parameters, as long as the strategy to retrieve those kinds of references is implemented. Example with file system and ftp references:
-
-```
-  java -jar dbptk-app.jar --import mysql --import-hostname 127.0.0.1 --import-database the_db --import-username the_user --import-password the_password --export siard-2 --export-file the_siard_file.siard --filter external-lobs,external-lobs --filter1-reference-type file-system --filter1-column-list the_list_file-system.txt --filter2-reference-type ftp --filter2-column-list the_list_ftp.txt --filter2-username user --filter2-password pass
-```
-
+**Note:** In order to use this reference type strategy the connection to the database must use SSH parameters. More information [here](https://github.com/keeps/dbptk-developer/wiki/Import-Config-Module#via-ssh).

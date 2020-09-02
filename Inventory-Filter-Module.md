@@ -16,7 +16,7 @@ Produces a CSV file for each table that has annotated columns for export.
 
 For example, for this configuration file, the result obtained is the generation of these two CSV files.
 
-#### example config file
+#### Example config file
 
     schemas:
         sakila:

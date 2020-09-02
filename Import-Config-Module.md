@@ -22,6 +22,21 @@ This sections holds information about the import module that will be used. Some 
         username: "root"
         password: "123456"
 
+#### Via SSH
+
+    import:
+      module: "mysql"
+      parameters:
+        hostname: "localhost"
+        port-number: "3306"
+        username: "root"
+        password: "123456"
+        ssh: "true"
+        ssh-host: "192.168.2.57"
+        ssh-port: "22"
+        ssh-user: "root"
+        ssh-password: "123456"
+
 ### Schemas section
 
 This section allows to select which tables and views the user wants to import, define the set of columns to import from a certain table, or apply filtering to a table. For instance, the bellow configuration example will import 

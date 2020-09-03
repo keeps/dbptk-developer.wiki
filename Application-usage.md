@@ -23,7 +23,7 @@ The command line application takes a series of arguments, that can be provided i
 The *general use* command is generic and cannot be used as is. Here are a list of modifications that must be carried out:
 
 * ```java``` is the java command, the full path may also be used
-* ```[properties]``` may be omitted or replaced with special configurations that influence the conversion([more details](#for-the-properties-part))
+* ```[properties]``` may be omitted or replaced with special configurations that influence the conversion ([more details](#for-the-properties-part))
 * ```-jar dbptk-app-x.y.z.jar``` tells java to execute the `dbptk-app-x.y.z.jar` file (the file name must be adjusted to match the one you have)
 * ```<importModule>``` should be replaced with the [import module specification](#available-import-modules-for-the-import-module-options-part), e.g. ```-i mysql``` or ```--import=postgresql```
 * ```<exportModule>``` should be replaced with the [export module specification](#available-export-modules-for-the-export-module-options-part), e.g. ```-e mysql``` or ```--export=postgresql```

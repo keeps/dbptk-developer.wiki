@@ -206,6 +206,7 @@ Export module: siard-2
     -emdo,   --export-meta-data-owner[=value]            (optional) SIARD descriptive metadata field: Owner of the data in the database. The person or institution that, at the time of archiving, has the right to grant usage rights for the data and is responsible for compliance with legal obligations such as data protection guidelines.
     -emdot,  --export-meta-data-origin-timespan[=value]  (optional) SIARD descriptive metadata field: Origination period of the data in the database (approximate indication in text form).
     -emcm,   --export-meta-client-machine[=value]        (optional) SIARD descriptive metadata field: DNS name of the (client) computer on which the archiving was carried out.
+    -egml,   --export-gml-directory=value                (optional) directory in which to create .gml files from tables with geometry data.
     -ed,     --export-digest                             (optional) The message digest algorithm for the type of integrity information. Default: SHA-256
     -efc,    --export-font-case                          (optional) Define the type of font case for the message digest. Supported font case are: upper case and lower case. Default: lowercase
 

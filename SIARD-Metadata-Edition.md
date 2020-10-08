@@ -1,4 +1,4 @@
-# SIARD metadata edition
+# SIARD Metadata Edition
 
 ## Use case
 

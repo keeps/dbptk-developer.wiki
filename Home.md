@@ -9,6 +9,7 @@ Featured topics:
   * [External LOBs Filter Module](https://github.com/keeps/dbptk-developer/wiki/External-LOBs-Filter-Module)
   * [Merkle Tree Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Merkle-Tree-Filter-Module)
   * [Inventory Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Inventory-Filter-Module)
+  * [SIARD Metadata Edition](https://github.com/keeps/db-preservation-toolkit/wiki/SIARD-metadata-edition)
   * [SIARD Validator](https://github.com/keeps/db-preservation-toolkit/wiki/Validation)
 
 * [Roundtrip testing dbptk using SIARD](https://github.com/keeps/db-preservation-toolkit/wiki/Roundtrip-testing-dbptk-using-SIARD)

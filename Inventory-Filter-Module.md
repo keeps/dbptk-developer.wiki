@@ -56,7 +56,7 @@ For example, for this configuration file, the result obtained is the generation 
 #### sakila.category.csv
 
     name,last_update
-    Action,2006-02-15T04:46:27.000000ZX
+    Action,2006-02-15T04:46:27.000000Z
     Animation,2006-02-15T04:46:27.000000Z
     Children,2006-02-15T04:46:27.000000Z
     Classics,2006-02-15T04:46:27.000000Z

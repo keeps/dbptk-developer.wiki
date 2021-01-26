@@ -273,7 +273,7 @@ For more details check https://github.com/keeps/db-preservation-toolkit/pull/292
 #### Oracle
 Controls the amount of LOB that is prefetch for each row retrieved from the database and stored in memory at once.
 
-* `dbptk.jdbc.oracle.lobPrefetchSize` (Integer) - This property allows to configure how much of the LOB data is fetched the first time is requested (default: 4000)
+* `dbptk.jdbc.oracle.lobPrefetchSize` (Integer) - This property allows to configure how much of the LOB data is fetched the first time is requested. (default: 4000 bytes)
 
 For more details check https://github.com/keeps/db-preservation-toolkit/issues/437
 

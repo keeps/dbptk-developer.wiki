@@ -16,75 +16,90 @@ Produces a CSV file for each table that has annotated columns for export.
 
 For example, for this configuration file, the result obtained is the generation of these two CSV files.
 
-#### Example config file
+### Example config file
 
-    schemas:
-        sakila:
-            tables:
-                - name: "actor"
-                  columns:
-                  - name: "actor_id"
-                  - name: "first_name"
-                    inventory: true
-                  - name: "last_name"
-                    inventory: true
-                - name: "last_update"
-                    where: ""
-                    orderBy: ""
-                - name: "category"
-                  columns:
-                  - name: "category_id"
-                  - name: "name"
-                    inventory: true
-                  - name: "last_update"
-                    inventory: true
-                    where: ""
-                    orderBy: ""
+```yaml
+schemas:
+    sakila:
+        tables:
+            - name: "actor"
+              columns:
+              - name: "actor_id"
+              - name: "first_name"
+                inventory: true
+              - name: "last_name"
+                inventory: true
+            - name: "last_update"
+                where: ""
+                orderBy: ""
+            - name: "category"
+              columns:
+              - name: "category_id"
+              - name: "name"
+                inventory: true
+              - name: "last_update"
+                inventory: true
+                where: ""
+                orderBy: ""
+```
+
+Files obtained:
 
 #### sakila.actor.csv
 
-    first_name,last_name
-    PENELOPE,GUINESS
-    NICK,WAHLBERG
-    ED,CHASE
-    JENNIFER,DAVIS
-    JOHNNY,LOLLOBRIGIDA
-    BETTE,NICHOLSON
-    (...)
+```csv
+first_name,last_name
+PENELOPE,GUINESS
+NICK,WAHLBERG
+ED,CHASE
+JENNIFER,DAVIS
+JOHNNY,LOLLOBRIGIDA
+BETTE,NICHOLSON
+```
 
-    
 #### sakila.category.csv
 
-    name,last_update
-    Action,2006-02-15T04:46:27.000000Z
-    Animation,2006-02-15T04:46:27.000000Z
-    Children,2006-02-15T04:46:27.000000Z
-    Classics,2006-02-15T04:46:27.000000Z
-    
+```csv
+name,last_update
+Action,2006-02-15T04:46:27.000000Z
+Animation,2006-02-15T04:46:27.000000Z
+Children,2006-02-15T04:46:27.000000Z
+Classics,2006-02-15T04:46:27.000000Z
+```
 
 ## How to use
 
 The filter can be invoked without the need to add parameters. By default, the column headers of the CSV files will be printed, the separator will be a comma and the generated files will be saved in the home directory.
 
-``dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory``
+```text
+dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory
+```
 
 ### Advanced configurations
 
 #### Change directory to store csv files
 
-``dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory -f1dir <path>``
+```text
+dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory -f1dir <path>
+```
 
 #### Set the prefix to add to the csv files names
 
-``dbptk migrate -i <import-module> [args] -e [export-module] [args] -f imventory -f1pr <prefix>``
+```text
+dbptk migrate -i <import-module> [args] -e [export-module] [args] -f imventory -f1pr <prefix>
+```
 
 #### Disable print header feature in csv files
 
-``dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory -f1dh``
+```text
+dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory -f1dh
+```
 
 #### Set the separator of csv files
 
-``dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory -f1sp "<separator>"``
+```text
+dbptk migrate -i <import-module> [args] -e [export-module] [args] -f inventory -f1sp "<separator>"
+```
 
 ### Integration with the import-config module
 

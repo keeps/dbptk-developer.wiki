@@ -1,18 +1,22 @@
+# Validation
+
 Usage:
 
-``dbptk validate --import-file <path-to-siard> [-r <path_to_report> -a <path_to_allowed_types>]``
+```text
+dbptk validate --import-file <path-to-siard> [-r <path_to_report> -a <path_to_allowed_types>]
+```
 
 | Option             | Description   |
 | :------------- | :------------- |
 | --import-file value     | SIARD file to be validated |
 | --report  value   | File where the validation report will be saved |
 | --allowed value    | File with allowed data types for the categories UDT or distinct, one per line. |
+|--skip-additional-checks | Run the SIARD validation without the additional checks. The additional checks can be found [here](#additional-checks).|
 
-***
-
-Since version 2.6 this app supports validating a SIARD against its specification and also a set of additional checks defined below.
+DBPTK Developer version 2.6 onwards supports validating a SIARD against its specification and also a set of additional checks defined below.
 
 Currently supported SIARD versions:
+
 * [SIARD 2.1](https://dilcis.eu/content-types/siard)
 
 ## Additional checks

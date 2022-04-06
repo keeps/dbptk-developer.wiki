@@ -10,13 +10,11 @@ To perform any intermediate actions, the application may use one or more **filte
 
 It is the pair composed of an import module and an export module that provides the *conversion* functionality. There are different modules which can be used and even configured to provide a conversion between database formats.
 
-# General usage
+## General usage
 
 The command line application takes a series of arguments, that can be provided in any order. These define the application's behavior.
 
-#### General usage
-
-```java [properties] -jar dbptk-app-x.y.z.jar migrate <importModule> [import module options] <exportModule> [export module options] [<filterModule(s)> [filter module options]]```
+```java [properties] -jar dbptk-app-x.y.z.jar migrate <importModule> [import module options] -e <exportModule> [export module options] [<filterModule(s)> [filter module options]]```
 
 ## How to specify the parameters
 
@@ -36,191 +34,235 @@ The *general use* command is generic and cannot be used as is. Here are a list o
 
 Parameters have two interchangeable formats, a longer format for readability (e.g. ```--import-hostname=localhost```) and a short format which is faster to type (e.g. ```-i localhost```). Notice that the difference is the shorter/longer parameter name and the number of short dashes used (there is no distinction in using space character or equal sign to separate parameters).
 
-# Parameters
+## Parameters
 
 ## Available import modules, for the [import module options] part
 
 **Specify the import module with:** ```-i <module>, --import=module```
 
-Import module: jdbc
+### Import module: jdbc
 
-    -id,  --import-driver=value      (required) the name of the the JDBC driver class. For more info about this refer to the website or the README file
-    -ic,  --import-connection=value  (required) the connection url to use in the connection
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -id |  --import-driver=value     | The name of the the JDBC driver class. For more info about this refer to the website or the README file. | true |
+| -ic |  --import-connection=value | The connection url to use in the connection. | true |
 
 **Note**: In order to use this module you need to a JDBC driver. Please refer to this [documentation](https://github.com/keeps/dbptk-developer/wiki/How-to-use-a-JDBC-driver-in-DBPTK-Developer) on how to import your on driver.
 
-Import module: microsoft-access
+### Import module: microsoft-access
 
-    -if,  --import-file=value      (required) path to the Microsoft Access file
-    -ip,  --import-password=value  (optional) password to the Microsoft Access file
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -if | --import-file=value     | Path to the Microsoft Access file. | true|
+| -ip | --import-password=value | Password to the Microsoft Access file. | false|
 
-Import module: microsoft-sql-server
+### Import module: microsoft-sql-server
 
-    -is,   --import-server-name=value     (required) the name (host name) of the server
-    -idb,  --import-database=value        (required) the name of the database we'll be accessing
-    -iu,   --import-username=value        (required) the name of the user to use in the connection
-    -ip,   --import-password=value        (required) the password of the user to use in the connection
-    -il,   --import-use-integrated-login  (optional) use windows login; by default the SQL Server login is used
-    -ide,  --import-disable-encryption    (optional) use to turn off encryption in the connection
-    -iin,  --import-instance-name=value   (optional) the name of the instance
-    -ipn,  --import-port-number=value     (optional) the port number of the server instance, default is 1433
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -is  | --import-server-name=value    | The name (host name) of the server. | true|
+| -idb | --import-database=value       | The name of the database we'll be accessing. | true|
+| -iu  | --import-username=value       | The name of the user to use in the connection. | true|
+| -ip  | --import-password=value       | The password of the user to use in the connection. | true|
+| -il  | --import-use-integrated-login | Use windows login; by default the SQL Server login is used. | false|
+| -ide | --import-disable-encryption   | Use to turn off encryption in the connection. | false|
+| -iin | --import-instance-name=value  | The name of the instance. | false|
+| -ipn | --import-port-number=value    | The port number of the server instance, default is 1433. | false|
 
-Import module: mysql
+### Import module: mysql
 
-    -ih,   --import-hostname=value      (required) the hostname of the MySQL server
-    -idb,  --import-database=value      (required) the name of the MySQL database
-    -iu,   --import-username=value      (required) the name of the user to use in connection
-    -ip,   --import-password=value      (required) the password of the user to use in connection
-    -ipn,  --import-port-number=value   (optional) the port that the MySQL server is listening, default is 3306
-    -ide,  --import-disable-encryption  (optional) use to turn off encryption in the connection
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-ih  | --import-hostname=value     | The hostname of the MySQL server. | true|
+|-idb | --import-database=value     | The name of the MySQL database. | true|
+|-iu  | --import-username=value     | The name of the user to use in connection. | true|
+|-ip  | --import-password=value     | The password of the user to use in connection. | true|
+|-ipn | --import-port-number=value  | The port that the MySQL server is listening, default is 3306. | false|
+|-ide | --import-disable-encryption | Use to turn off encryption in the connection. | false|
 
-Import module: oracle
+### Import module: oracle
 
-    -is,   --import-server-name=value  (required) the name (or IP address) of the Oracle server
-    -idb,  --import-database=value     (required) the name of the database to use in the connection
-    -iu,   --import-username=value     (required) the name of the user to use in connection
-    -ip,   --import-password=value     (required) the password of the user to use in connection
-    -ipn,  --import-port-number=value  (required) the port that the Oracle server is listening, default is 1521
-    -ial,  --import-accept-license     (optional) declare that you accept OTN License Agreement, which is necessary to use this module
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-is |   --import-server-name=value  | The name (or IP address) of the Oracle server. | true |
+|-idb |  --import-database=value     | The name of the database to use in the connection. | true |
+|-iu |   --import-username=value     | The name of the user to use in connection. | true |
+|-ip |   --import-password=value     | The password of the user to use in connection. | true |
+|-ipn |  --import-port-number=value  | The port that the Oracle server is listening, default is 1521. | true |
+|-ial |  --import-accept-license     | Declare that you accept OTN License Agreement, which is necessary to use this module. | false |
 
-Import module: postgresql
+### Import module: postgresql
 
-    -ih,   --import-hostname=value      (required) the name of the PostgreSQL server host (e.g. localhost)
-    -idb,  --import-database=value      (required) the name of the database to connect to
-    -iu,   --import-username=value      (required) the name of the user to use in connection
-    -ip,   --import-password=value      (required) the password of the user to use in connection
-    -ide,  --import-disable-encryption  (optional) use to turn off encryption in the connection
-    -ipn,  --import-port-number=value   (optional) the port of where the PostgreSQL server is listening, default is 5432
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -ih   | --import-hostname=value     | The name of the PostgreSQL server host (e.g. localhost). | true |
+| -idb  | --import-database=value     | The name of the database to connect to. | true |
+| -iu   | --import-username=value     | The name of the user to use in connection. | true |
+| -ip   | --import-password=value     | The password of the user to use in connection. | true |
+| -ide  | --import-disable-encryption | Use to turn off encryption in the connection. | false |
+| -ipn  | --import-port-number=value  | The port of where the PostgreSQL server is listening, default is 5432. | false |
 
-Import module: sybase
+### Import module: sybase
 
-    -ih,   --import-hostname=value      (required) the name (host name) of the server
-    -idb,  --import-database=value      (required) the name of the database to use in the connection
-    -iu,   --import-username=value      (required) the name of the user to use in connection
-    -ip,   --import-password=value      (required) the password of the user to use in connection
-    -ide,  --import-disable-encryption  (optional) use to turn off encryption in the connection
-    -ipn,  --import-port-number=value   (optional) the port of where the Sybase server is listening, default is 2638
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-ih  | --import-hostname=value     | The name (host name) of the server. | true|
+|-idb | --import-database=value     | The name of the database to use in the connection. | true|
+|-iu  | --import-username=value     | The name of the user to use in connection. | true|
+|-ip  | --import-password=value     | The password of the user to use in connection. | true|
+|-ide | --import-disable-encryption | Use to turn off encryption in the connection. | false|
+|-ipn | --import-port-number=value  | The port of where the Sybase server is listening, default is 2638. | false|
 
 **Note**: In order to use this module you need to use the proprietary driver. Please refer to this [documentation](https://github.com/keeps/dbptk-developer/wiki/How-to-use-a-JDBC-driver-in-DBPTK-Developer) on how to import your on driver.
- 
-Import module: progress-openedge
 
-    -ih,   --import-hostname=value      (required) the name (host name) of the server
-    -idb,  --import-database=value      (required) the name of the database to use in the connection
-    -iu,   --import-username=value      (required) the name of the user to use in connection
-    -ip,   --import-password=value      (required) the password of the user to use in connection
-    -ide,  --import-disable-encryption  (optional) use to turn off encryption in the connection
-    -ipn,  --import-port-number=value   (optional) the port of where the Sybase server is listening, default is 20931
+### Import module: progress-openedge
+
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-ih  | --import-hostname=value     | The name (host name) of the server. | true|
+|-idb | --import-database=value     | The name of the database to use in the connection. | true|
+|-iu  | --import-username=value     | The name of the user to use in connection. | true|
+|-ip  | --import-password=value     | The password of the user to use in connection. | true|
+|-ide | --import-disable-encryption | Use to turn off encryption in the connection. | false|
+|-ipn | --import-port-number=value  | The port of where the Sybase server is listening, default is 20931. | false|
 
 **Note**: In order to use this module you need to use the proprietary driver. Please refer to this [documentation](https://github.com/keeps/dbptk-developer/wiki/How-to-use-a-JDBC-driver-in-DBPTK-Developer) on how to import your on driver.
 
-Import module: siard-1
+### Import module: siard-1
 
-    -if,  --import-file=value  (required) Path to SIARD1 archive file
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-if | --import-file=value | Path to SIARD1 archive file. | true|
 
-Import module: siard-2
+### Import module: siard-2
 
-    -if,  --import-file=value  (required) Path to SIARD2 archive file
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-if | --import-file=value | Path to SIARD2 archive file. | true|
 
-Import module: siard-dk
+### Import module: siard-dk
 
-    -if,  --import-folder=value  (required) Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed.
-    -ias,  --import-as-schema=value  (required) Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo'
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -if | --import-folder=value      | Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed. | true |
+| -ias|  --import-as-schema=value  | Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo' | true |
 
-Import module: import-config
+### Import module: import-config
 
-    -if,  --import-file=value        (required) path to the import configuration file to be read by the SIARD export module
-    -ip,  --import-parameters=value  (required) pair of parameters to be resolved in the YAML configuration file. To define a pair use this syntax: key:value;key:value;
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -if | --import-file=value       | Path to the import configuration file to be read by the SIARD export module. | false |
+| -ip | --import-parameters=value | Pair of parameters to be resolved in the YAML configuration file. To define a pair use this syntax: key:value;key:value; | false |
 
 ## Available export modules, for the [export module options] part
 
 **Specify the export module with:** ```-e <module>, --export=module```
 
-Export module: jdbc
+### Export module: jdbc
 
-    -ed,  --export-driver=value      (required) the name of the the JDBC driver class. For more info about this refer to the website or the README file
-    -ec,  --export-connection=value  (required) the connection url to use in the connection
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -ed |  --export-driver=value     | the name of the the JDBC driver class. For more info about this refer to the website or the README file. | true |
+| -ec |  --export-connection=value | the connection url to use in the connection. | true |
 
-Export module: microsoft-sql-server
+### Export module: microsoft-sql-server
 
-    -es,   --export-server-name=value     (required) the name (host name) of the server
-    -edb,  --export-database=value        (required) the name of the database we'll be accessing
-    -eu,   --export-username=value        (required) the name of the user to use in the connection
-    -ep,   --export-password=value        (required) the password of the user to use in the connection
-    -el,   --export-use-integrated-login  (optional) use windows login; by default the SQL Server login is used
-    -ede,  --export-disable-encryption    (optional) use to turn off encryption in the connection
-    -ein,  --export-instance-name=value   (optional) the name of the instance
-    -epn,  --export-port-number=value     (optional) the port number of the server instance, default is 1433
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -es  | --export-server-name=value    | The name (host name) of the server. | true |
+| -edb | --export-database=value       | The name of the database we'll be accessing. | true |
+| -eu  | --export-username=value       | The name of the user to use in the connection. | true |
+| -ep  | --export-password=value       | The password of the user to use in the connection. | true |
+| -el  | --export-use-integrated-login | Use windows login; by default the SQL Server login is used. | false |
+| -ede | --export-disable-encryption   | Use to turn off encryption in the connection. | false |
+| -ein | --export-instance-name=value  | The name of the instance. | false |
+| -epn | --export-port-number=value    | The port number of the server instance, default is 1433. | false |
 
-Export module: mysql
+### Export module: mysql
 
-    -eh,   --export-hostname=value     (required) the hostname of the MySQL server
-    -edb,  --export-database=value     (required) the name of the MySQL database
-    -eu,   --export-username=value     (required) the name of the user to use in connection
-    -ep,   --export-password=value     (required) the password of the user to use in connection
-    -epn,  --export-port-number=value  (optional) the port that the MySQL server is listening
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -eh  | --export-hostname=value    |  The hostname of the MySQL server. | true|
+| -edb | --export-database=value    |  The name of the MySQL database. | true|
+| -eu  | --export-username=value    |  The name of the user to use in connection. | true|
+| -ep  | --export-password=value    |  The password of the user to use in connection. | true|
+| -epn | --export-port-number=value |  The port that the MySQL server is listening, default is 3306. | false|
+| -ede | --export-disable-encryption|  Use to turn off encryption in the connection. | false |
 
-Export module: oracle
+### Export module: oracle
 
-    -es,   --export-server-name=value    (required) the name (or IP address) of the Oracle server
-    -edb,  --export-database=value       (required) the name of the database to use in the connection
-    -eu,   --export-username=value       (required) the name of the user to use in connection
-    -ep,   --export-password=value       (required) the password of the user to use in connection
-    -epn,  --export-port-number=value    (required) the port that the Oracle server is listening
-    -eal,  --export-accept-license       (optional) declare that you accept OTN License Agreement, which is necessary to use this module
-    -esc,  --export-source-schema=value  (optional) the name of the source schema to export to the Oracle database. A schema with this name must exist in the Oracle database and it must be the default tablespace for the specified user. If omitted, the name of the first schema will be used
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -es  | --export-server-name=value   | The name (or IP address) of the Oracle server. | true |
+| -edb | --export-database=value      | The name of the database to use in the connection. | true |
+| -eu  | --export-username=value      | The name of the user to use in connection. | true |
+| -ep  | --export-password=value      | The password of the user to use in connection. | true |
+| -epn | --export-port-number=value   | The port that the Oracle server is listening. | true |
+| -eal | --export-accept-license      | Declare that you accept OTN License Agreement, which is necessary to use this module. | false |
+| -esc | --export-source-schema=value | The name of the source schema to export to the Oracle database. A schema with this name must exist in the Oracle database and it must be the default tablespace for the specified user. If omitted, the name of the first schema will be used. | false |
 
-Export module: postgresql
+### Export module: postgresql
 
-    -eh,   --export-hostname=value      (required) the name of the PostgreSQL server host (e.g. localhost)
-    -edb,  --export-database=value      (required) the name of the database to connect to
-    -eu,   --export-username=value      (required) the name of the user to use in connection
-    -ep,   --export-password=value      (required) the password of the user to use in connection
-    -ede,  --export-disable-encryption  (optional) use to turn off encryption in the connection
-    -epn,  --export-port-number=value   (optional) the port of where the PostgreSQL server is listening, default is 5432
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-eh  | --export-hostname=value     | The name of the PostgreSQL server host (e.g. localhost). | true|
+|-edb | --export-database=value     | The name of the database to connect to. | true|
+|-eu  | --export-username=value     | The name of the user to use in connection. | true|
+|-ep  | --export-password=value     | The password of the user to use in connection. | true|
+|-ede | --export-disable-encryption | Use to turn off encryption in the connection. | false|
+|-epn | --export-port-number=value  | The port of where the PostgreSQL server is listening, default is 5432. | false|
 
-Export module: siard-1
+### Export module: siard-1
 
-    -ef,     --export-file=value                         (required) Path to SIARD1 archive file
-    -ec,     --export-compress                           (optional) use to compress the SIARD1 archive file with deflate method
-    -ep,     --export-pretty-xml                         (optional) write human-readable XML
-    -emd,    --export-meta-description[=value]           (optional) SIARD descriptive metadata field: Description of database meaning and content as a whole.
-    -ema,    --export-meta-archiver[=value]              (optional) SIARD descriptive metadata field: Name of the person who carried out the archiving of the database.
-    -emac,   --export-meta-archiver-contact[=value]      (optional) SIARD descriptive metadata field: Contact details (telephone, email) of the person who carried out the archiving of the database.
-    -emdo,   --export-meta-data-owner[=value]            (optional) SIARD descriptive metadata field: Owner of the data in the database. The person or institution that, at the time of archiving, has the right to grant usage rights for the data and is responsible for compliance with legal obligations such as data protection guidelines.
-    -emdot,  --export-meta-data-origin-timespan[=value]  (optional) SIARD descriptive metadata field: Origination period of the data in the database (approximate indication in text form).
-    -emcm,   --export-meta-client-machine[=value]        (optional) SIARD descriptive metadata field: DNS name of the (client) computer on which the archiving was carried out.
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-ef|--export-file=value                            | Path to SIARD1 archive file | true |
+|-ec|--export-compress                              | Use to compress the SIARD1 archive file with deflate method | false |
+|-ep|--export-pretty-xml                            | Write human-readable XML | false |
+|-emd|--export-meta-description=value             | SIARD descriptive metadata field: Description of database meaning and content as a whole. | false |
+|-ema|--export-meta-archiver=value                | SIARD descriptive metadata field: Name of the person who carried out the archiving of the database. | false |
+|-emac|--export-meta-archiver-contact=value       | SIARD descriptive metadata field: Contact details (telephone, email) of the person who carried out the archiving of the database. | false |
+|-emdo|--export-meta-data-owner=value             | SIARD descriptive metadata field: Owner of the data in the database. The person or institution that, at the time of archiving, has the right to grant usage rights for the data and is responsible for compliance with legal obligations such as data protection guidelines | false |
+|-emdot|--export-meta-data-origin-timespan=value  | SIARD descriptive metadata field: Origination period of the data in the database (approximate indication in text form). | false |
+|-emcm|--export-meta-client-machine=value         | SIARD descriptive metadata field: DNS name of the (client) computer on which the archiving was carried out. | false |
 
+### Export module: siard-2
 
-Export module: siard-2
+| Short option | Long option | Description | Mandatory |
+|----|----|----|----|
+|-ef|--export-file=value|Path to SIARD2 archive file.|true|
+|-ec|--export-compress|Use to compress the SIARD2 archive file with deflate method.|false|
+|-ep|--export-pretty-xml|Write human-readable XML.|false|
+|-eel|--export-external-lobs|Saves any LOBs outside the SIARD file.|false|
+|-eelpf|--export-external-lobs-per-folder=value|The maximum number of files present in an external LOB folder. Default: 1000 files.|false|
+|-eelfs|--export-external-lobs-folder-size=value|Divide LOBs across multiple external folders with (approximately) the specified maximum size (in Megabytes). Default: do not divide.|false|
+|-eelblobtl|--export-external-lobs-blob-threshold-limit=value|Keep BLOBs stored inside the SIARD file if the threshold is not exceeded (in bytes). Default: 2000 bytes|false|
+|-eelclobtl|--export-external-lobs-clob-threshold-limit=value|Keep CLOBs stored inside the SIARD file if the threshold is not exceeded (in bytes). Default: 4000 bytes|false|
+|-emd|--export-meta-description=value|SIARD descriptive metadata field: Description of database meaning and content as a whole.|false|
+|-ema|--export-meta-archiver=value|SIARD descriptive metadata field: Name of the person who carried out the archiving of the database.|false|
+|-emdo|--export-meta-archiver-contact=value|SIARD descriptive metadata field: Owner of the data in the database. The person or institution that, at the time of archiving, has the right to grant usage rights for the data and is responsible for compliance with legal obligations such as data protection guidelines.|false|
+|-emdot|--export-meta-data-owner=value|SIARD descriptive metadata field: Origination period of the data in the database (approximate indication in text form).|false|
+|-emcm|--export-meta-client-machine=value|SIARD descriptive metadata field: DNS name of the (client) computer on which the archiving was carried out.|false|
+|-egml|--export-gml-directory=value|Directory in which to create .gml files from tables with geometry data.|false|
+|-ed|--export-digest|The message digest algorithm for the type of integrity information (Supported MessageDigest algorithms [here](https://docs.oracle.com/javase/8/docs/technotes/guides/security/StandardNames.html#MessageDigest)). Default: SHA-256.|false|
+|-efc|--export-font-case|Define the type of font case for the message digest. Supported font case are: upper case and lower case. Default: lowercase|false|
 
-    -ef,     --export-file=value                         (required) Path to SIARD2 archive file
-    -ec,     --export-compress                           (optional) use to compress the SIARD2 archive file with deflate method
-    -ep,     --export-pretty-xml                         (optional) write human-readable XML
-    -eel,    --export-external-lobs    (optional) Saves any LOBs outside the siard file.
-    -eelpf,  --export-external-lobs-per-folder=value     (optional) The maximum number of files present in an external LOB folder. Default: 1000 files.
-    -eelfs,  --export-external-lobs-folder-size=value    (optional) Divide LOBs across multiple external folders with (approximately) the specified maximum size (in Megabytes). Default: do not divide.
-    -emd,    --export-meta-description[=value]           (optional) SIARD descriptive metadata field: Description of database meaning and content as a whole.
-    -ema,    --export-meta-archiver[=value]              (optional) SIARD descriptive metadata field: Name of the person who carried out the archiving of the database.
-    -emac,   --export-meta-archiver-contact[=value]      (optional) SIARD descriptive metadata field: Contact details (telephone, email) of the person who carried out the archiving of the database.
-    -emdo,   --export-meta-data-owner[=value]            (optional) SIARD descriptive metadata field: Owner of the data in the database. The person or institution that, at the time of archiving, has the right to grant usage rights for the data and is responsible for compliance with legal obligations such as data protection guidelines.
-    -emdot,  --export-meta-data-origin-timespan[=value]  (optional) SIARD descriptive metadata field: Origination period of the data in the database (approximate indication in text form).
-    -emcm,   --export-meta-client-machine[=value]        (optional) SIARD descriptive metadata field: DNS name of the (client) computer on which the archiving was carried out.
-    -egml,   --export-gml-directory=value                (optional) directory in which to create .gml files from tables with geometry data.
-    -ed,     --export-digest                             (optional) The message digest algorithm for the type of integrity information. Default: SHA-256
-    -efc,    --export-font-case                          (optional) Define the type of font case for the message digest. Supported font case are: upper case and lower case. Default: lowercase
+* Refer to [Store LOBs outside SIARD file](Store-lobs-outside-SIARD) for more information.
 
+### Export module: siard-dk
 
-Export module: siard-dk
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-ef|--export-folder=value|Path to SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.[1-9][0-9].|true|
+|-eai|--export-archiveIndex=value |Path to archiveIndex.xml input file.|false|
+|-eci|--export-contextDocumentationIndex=value|Path to contextDocumentationIndex.xml input file.|false|
+|-ecf|--export-contextDocumentationFolder=value|Path to contextDocumentation folder which should contain the context documentation for the archive.|false|
 
-    -ef,   --export-folder=value                      (required) Path to SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.[1-9][0-9]
-    -eai,  --export-archiveIndex=value                (optional) Path to archiveIndex.xml input file
-    -eci,  --export-contextDocumentationIndex=value   (optional) Path to contextDocumentationIndex.xml input file
-    -ecf,  --export-contextDocumentationFolder=value  (optional) Path to contextDocumentation folder which should contain the context documentation for the archive
+### Export module: import-config
 
-Export module: import-config
-
-    -ef,  --export-file=value  (required) path to the import configuration file
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+|-ef|--export-file=value|Path to the import configuration file|true|
 
 ## Available filter modules, for the [filter module options] part
 
@@ -228,15 +270,15 @@ Export module: import-config
 
 Filter module: external-lobs
 
-- Refer to [External LOBs Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/External-LOBs-Filter-Module)
+* Refer to [External LOBs Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/External-LOBs-Filter-Module)
 
 Filter module: merkle-tree
 
-- Refer to [Merkle Tree Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Merkle-Tree-Filter-Module)
+* Refer to [Merkle Tree Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Merkle-Tree-Filter-Module)
 
 Filter module: inventory
 
-- Refer to [Inventory Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Inventory-Filter-Module)
+* Refer to [Inventory Filter Module](https://github.com/keeps/db-preservation-toolkit/wiki/Inventory-Filter-Module)
 
 # For the [properties] part
 
@@ -246,7 +288,8 @@ The properties have a format like `part1.part2.part3`, with multiple lower-case 
 
 Properties are added to the command line like this:
 
-```
+```text
+
 ... -Dpart1.part2.part3=value -Danother.property=othervalue ...
 ```
 
@@ -260,7 +303,7 @@ For simplicity, only the properties will be described, and the environment varia
 
 ### Fetch size
 
-Controls the amount of rows that are retrieved from the database and stored in memory at once. 
+Controls the amount of rows that are retrieved from the database and stored in memory at once.
 
 * `dbptk.jdbc.fetchsize.default` (Integer) - the first fetch size to try (default: 0, which means "use the default value suggested/calculated by the driver")
 * `dbptk.jdbc.fetchsize.small` (Integer) - the second fetch size to try, in case the first one caused an issue (default: 10)
@@ -268,14 +311,15 @@ Controls the amount of rows that are retrieved from the database and stored in m
 
 Setting `dbptk.jdbc.fetchsize.default` to 1 fetches one row at a time, using minimal memory during the conversion but taking longer to convert the database.
 
-For more details check https://github.com/keeps/db-preservation-toolkit/pull/292
+For more details check <https://github.com/keeps/db-preservation-toolkit/pull/292>
 
 #### Oracle
+
 Controls the amount of LOB that is prefetch for each row retrieved from the database and stored in memory at once.
 
 * `dbptk.jdbc.oracle.lobPrefetchSize` (Integer) - This property allows to configure how much of the LOB data is fetched the first time is requested. (default: 4000 bytes)
 
-For more details check https://github.com/keeps/db-preservation-toolkit/issues/437
+For more details check <https://github.com/keeps/db-preservation-toolkit/issues/437>
 
 ### SSH port range
 

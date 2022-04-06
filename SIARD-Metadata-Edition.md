@@ -8,15 +8,19 @@ Every description field in metadata file can be altered to add more context to t
 
 To show the list of fields that are available for editing:
 
-``dbptk edit --import-file <path-to-siard>``
+```text
+dbptk edit --import-file <path-to-siard>
+```
 
 To set some description:
 
-``dbptk edit --import-file <path-to-siard> [--set key value]``
+```text
+dbptk edit --import-file <path-to-siard> [--set key value]
+```
 
 ## Example
 
-``` 
+```text
 dbptk edit --import-file sakila.siard
    Listing SIARD metadata of sakila.siard
    Importing SIARD version 2.1
@@ -32,10 +36,9 @@ dbptk edit --import-file sakila.siard
      --set databaseProduct     'MySQL 5.6.49'
      --set connection          ''
      --set databaseUser        ''
-
      (...)
-
-dbptk edit --import-file sakila.siard --set dbname 'new_database_name'
-   
 ```
 
+```text
+dbptk edit --import-file sakila.siard --set dbname 'new_database_name'
+```

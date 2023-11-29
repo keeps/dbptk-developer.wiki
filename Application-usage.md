@@ -85,7 +85,7 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
 |-is |   --import-server-name=value  | The name (or IP address) of the Oracle server. | true |
-|-idb |  --import-database=value     | The name of the database to use in the connection. | true |
+|-ii |  --import-instance=value     | The name of the instance to use in the connection. | true |
 |-iu |   --import-username=value     | The name of the user to use in connection. | true |
 |-ip |   --import-password=value     | The password of the user to use in connection. | true |
 |-ipn |  --import-port-number=value  | The port that the Oracle server is listening, default is 1521. | true |
@@ -194,7 +194,7 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
 | -es  | --export-server-name=value   | The name (or IP address) of the Oracle server. | true |
-| -edb | --export-database=value      | The name of the database to use in the connection. | true |
+| -ei | --export-instance=value      | The name of the instance to use in the connection. | true |
 | -eu  | --export-username=value      | The name of the user to use in connection. | true |
 | -ep  | --export-password=value      | The password of the user to use in connection. | true |
 | -epn | --export-port-number=value   | The port that the Oracle server is listening. | true |

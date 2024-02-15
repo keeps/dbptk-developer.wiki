@@ -16,6 +16,9 @@ The command line application takes a series of arguments, that can be provided i
 
 ```java [properties] -jar dbptk-app-x.y.z.jar migrate <importModule> [import module options] -e <exportModule> [export module options] [<filterModule(s)> [filter module options]]```
 
+**NOTE:** For Java 9 and greater, you might need to add the following to the Java process:  
+`java --add-opens java.xml/com.sun.org.apache.xerces.internal.jaxp=ALL-UNNAMED -jar ...`
+
 ## How to specify the parameters
 
 The *general use* command is generic and cannot be used as is. Here are a list of modifications that must be carried out:

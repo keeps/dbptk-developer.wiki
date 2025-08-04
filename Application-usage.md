@@ -93,6 +93,9 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 |-ip |   --import-password=value     | The password of the user to use in connection. | true |
 |-ipn |  --import-port-number=value  | The port that the Oracle server is listening, default is 1521. | true |
 |-ial |  --import-accept-license     | Declare that you accept OTN License Agreement, which is necessary to use this module. | false |
+|-isc |  --import-source-schema     |  The name of the source schema to export to the Oracle database. A schema with this name must exist in the Oracle database and it must be the default tablespace for the specified user. If omitted, the name of the first schema will be used. | false |
+
+
 
 ### Import module: postgresql
 

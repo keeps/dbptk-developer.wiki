@@ -16,8 +16,9 @@ The command line application takes a series of arguments, that can be provided i
 
 ```java [properties] -jar dbptk-app-x.y.z.jar migrate <importModule> [import module options] -e <exportModule> [export module options] [<filterModule(s)> [filter module options]]```
 
-**NOTE:** For Java 9 and greater, you might need to add the following to the Java process:  
-`java --add-opens java.xml/com.sun.org.apache.xerces.internal.jaxp=ALL-UNNAMED -jar ...`
+[//]: # "// Outdated Java flag remark:"
+[//]: # "**NOTE:** For Java 9 and greater, you might need to add the following to the Java process:"
+[//]: # "`java --add-opens java.xml/com.sun.org.apache.xerces.internal.jaxp=ALL-UNNAMED -jar ...`"
 
 ## How to specify the parameters
 
@@ -35,7 +36,7 @@ The *general use* command is generic and cannot be used as is. Here are a list o
 
 ### Short/long parameter format
 
-Parameters have two interchangeable formats, a longer format for readability (e.g. ```--import-hostname=localhost```) and a short format which is faster to type (e.g. ```-i localhost```). Notice that the difference is the shorter/longer parameter name and the number of short dashes used (there is no distinction in using space character or equal sign to separate parameters).
+Parameters have two interchangeable formats, a longer format for readability (e.g. ```--import-hostname=localhost```) and a short format which is faster to type (e.g. ```-ih localhost```). Notice that the difference is the shorter/longer parameter name and the number of short dashes used (there is no distinction in using space character or equal sign to separate parameters).
 
 ## Parameters
 
@@ -63,37 +64,52 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-| -is  | --import-server-name=value    | The name (host name) of the server. | true|
-| -idb | --import-database=value       | The name of the database we'll be accessing. | true|
-| -iu  | --import-username=value       | The name of the user to use in the connection. | true|
-| -ip  | --import-password=value       | The password of the user to use in the connection. | true|
-| -il  | --import-use-integrated-login | Use windows login; by default the SQL Server login is used. | false|
-| -ide | --import-disable-encryption   | Use to turn off encryption in the connection. | false|
-| -iin | --import-instance-name=value  | The name of the instance. | false|
-| -ipn | --import-port-number=value    | The port number of the server instance, default is 1433. | false|
+| -is   | --import-server-name=value    | The name (host name) of the server. | true|
+| -idb  | --import-database=value       | The name of the database we'll be accessing. | true|
+| -iu   | --import-username=value       | The name of the user to use in the connection. | false|
+| -ip   | --import-password=value       | The password of the user to use in the connection. | false|
+| -il   | --import-use-integrated-login | Use windows login; by default the SQL Server login is used. | false|
+| -ide  | --import-disable-encryption   | Use to turn off encryption in the connection. | false|
+| -iin  | --import-instance-name=value  | The name of the instance. | false|
+| -ipn  | --import-port-number=value    | The port number of the server instance, default is 1433. | false|
+| -issh | --import-ssh                  | Use to perform a SSH remote connection. | false|
+| -ish  | --import-ssh-host=value       | The hostname of the remote server. | false|
+| -isu  | --import-ssh-user=value       | The name of the remote user to use in the SSH connection. | false|
+| -ispw | --import-ssh-password=value   | The password of the remote user to use in the SSH connection. | false|
+| -ispn | --import-ssh-port=value       | The port number remote server is listening. | false|
 
 ### Import module: mysql
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-|-ih  | --import-hostname=value     | The hostname of the MySQL server. | true|
-|-idb | --import-database=value     | The name of the MySQL database. | true|
-|-iu  | --import-username=value     | The name of the user to use in connection. | true|
-|-ip  | --import-password=value     | The password of the user to use in connection. | true|
-|-ipn | --import-port-number=value  | The port that the MySQL server is listening, default is 3306. | false|
-|-ide | --import-disable-encryption | Use to turn off encryption in the connection. | false|
+|-ih    | --import-hostname=value     | The hostname of the MySQL server. | true|
+|-idb   | --import-database=value     | The name of the MySQL database. | true|
+|-iu    | --import-username=value     | The name of the user to use in connection. | true|
+|-ip    | --import-password=value     | The password of the user to use in connection. | true|
+|-ipn   | --import-port-number=value  | The port that the MySQL server is listening, default is 3306. | false|
+|-ide   | --import-disable-encryption | Use to turn off encryption in the connection. | false|
+| -issh | --import-ssh                | Use to perform a SSH remote connection. | false|
+| -ish  | --import-ssh-host=value     | The hostname of the remote server. | false|
+| -isu  | --import-ssh-user=value     | The name of the remote user to use in the SSH connection. | false|
+| -ispw | --import-ssh-password=value | The password of the remote user to use in the SSH connection. | false|
+| -ispn | --import-ssh-port=value     | The port number remote server is listening. | false|
 
 ### Import module: oracle
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-|-is |   --import-server-name=value  | The name (or IP address) of the Oracle server. | true |
-|-ii |  --import-instance=value     | The name of the instance to use in the connection. | true |
-|-iu |   --import-username=value     | The name of the user to use in connection. | true |
-|-ip |   --import-password=value     | The password of the user to use in connection. | true |
-|-ipn |  --import-port-number=value  | The port that the Oracle server is listening, default is 1521. | true |
-|-ial |  --import-accept-license     | Declare that you accept OTN License Agreement, which is necessary to use this module. | false |
-|-isc |  --import-source-schema     |  The name of the source schema to export to the Oracle database. A schema with this name must exist in the Oracle database and it must be the default tablespace for the specified user. If omitted, the name of the first schema will be used. | false |
+|-is    | --import-server-name=value   | The name (or IP address) of the Oracle server. | true |
+|-ii    | --import-instance=value      | The name of the instance to use in the connection. | true |
+|-iu    | --import-username=value      | The name of the user to use in connection. | true |
+|-ip    | --import-password=value      | The password of the user to use in connection. | true |
+|-ipn   | --import-port-number=value   | The port that the Oracle server is listening, default is 1521. | true |
+|-ial   | --import-accept-license      | Declare that you accept OTN License Agreement, which is necessary to use this module. | false |
+|-isc   | --import-source-schema=value |  The name of the source schema to export to the Oracle database. A schema with this name must exist in the Oracle database and it must be the default tablespace for the specified user. If omitted, the user's schema will be used. | false |
+| -issh | --import-ssh                 | Use to perform a SSH remote connection. | false |
+| -ish  | --import-ssh-host=value      | The hostname of the remote server. | false |
+| -isu  | --import-ssh-user=value      | The name of the remote user to use in the SSH connection. | false |
+| -ispw | --import-ssh-password=value  | The password of the remote user to use in the SSH connection. | false |
+| -ispn | --import-ssh-port=value      | The port number remote server is listening. | false |
 
 
 
@@ -107,17 +123,26 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 | -ip   | --import-password=value     | The password of the user to use in connection. | true |
 | -ide  | --import-disable-encryption | Use to turn off encryption in the connection. | false |
 | -ipn  | --import-port-number=value  | The port of where the PostgreSQL server is listening, default is 5432. | false |
+| -issh | --import-ssh                | Use to perform a SSH remote connection. | false |
+| -ish  | --import-ssh-host=value     | The hostname of the remote server. | false |
+| -isu  | --import-ssh-user=value     | The name of the remote user to use in the SSH connection. | false |
+| -ispw | --import-ssh-password=value | The password of the remote user to use in the SSH connection. | false |
+| -ispn | --import-ssh-port=value     | The port number remote server is listening. | false |
 
 ### Import module: sybase
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-|-ih  | --import-hostname=value     | The name (host name) of the server. | true|
-|-idb | --import-database=value     | The name of the database to use in the connection. | true|
-|-iu  | --import-username=value     | The name of the user to use in connection. | true|
-|-ip  | --import-password=value     | The password of the user to use in connection. | true|
-|-ide | --import-disable-encryption | Use to turn off encryption in the connection. | false|
-|-ipn | --import-port-number=value  | The port of where the Sybase server is listening, default is 2638. | false|
+|-ih   | --import-hostname=value     | The name (host name) of the server. | true|
+|-idb  | --import-database=value     | The name of the database to use in the connection. | true|
+|-iu   | --import-username=value     | The name of the user to use in connection. | true|
+|-ip   | --import-password=value     | The password of the user to use in connection. | true|
+|-ipn  | --import-port-number=value  | The port of where the Sybase server is listening, default is 2638. | false|
+|-issh | --import-ssh                | Use to perform a SSH remote connection. | false|
+|-ish  | --import-ssh-host=value     | The hostname of the remote server. | false|
+|-isu  | --import-ssh-user=value     | The name of the remote user to use in the SSH connection. | false|
+|-ispw | --import-ssh-password=value | The password of the remote user to use in the SSH connection. | false|
+|-ispn | --import-ssh-port=value     | The port number remote server is listening. | false|
 
 **Note**: In order to use this module you need to use the proprietary driver. Please refer to this [documentation](https://github.com/keeps/dbptk-developer/wiki/How-to-use-a-JDBC-driver-in-DBPTK-Developer) on how to import your on driver.
 
@@ -125,12 +150,16 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-|-ih  | --import-hostname=value     | The name (host name) of the server. | true|
-|-idb | --import-database=value     | The name of the database to use in the connection. | true|
-|-iu  | --import-username=value     | The name of the user to use in connection. | true|
-|-ip  | --import-password=value     | The password of the user to use in connection. | true|
-|-ide | --import-disable-encryption | Use to turn off encryption in the connection. | false|
-|-ipn | --import-port-number=value  | The port of where the Sybase server is listening, default is 20931. | false|
+|-ih   | --import-hostname=value     | The name (host name) of the server. | true|
+|-idb  | --import-database=value     | The name of the database to use in the connection. | true|
+|-iu   | --import-username=value     | The name of the user to use in connection. | true|
+|-ip   | --import-password=value     | The password of the user to use in connection. | true|
+|-ipn  | --import-port-number=value  | The port of where the OpenEdge server is listening, default is 20931. | false|
+|-issh | --import-ssh                | Use to perform a SSH remote connection. | false|
+|-ish  | --import-ssh-host=value     | The hostname of the remote server. | false|
+|-isu  | --import-ssh-user=value     | The name of the remote user to use in the SSH connection. | false|
+|-ispw | --import-ssh-password=value | The password of the remote user to use in the SSH connection. | false|
+|-ispn | --import-ssh-port=value     | The port number remote server is listening. | false|
 
 **Note**: In order to use this module you need to use the proprietary driver. Please refer to this [documentation](https://github.com/keeps/dbptk-developer/wiki/How-to-use-a-JDBC-driver-in-DBPTK-Developer) on how to import your on driver.
 
@@ -146,18 +175,43 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 |---|---|---|---|
 |-if | --import-file=value | Path to SIARD2 archive file. | true|
 
-### Import module: siard-dk
+### Import module: siard-dk-1007
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-| -if | --import-folder=value      | Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed. | true |
-| -ias|  --import-as-schema=value  | Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo' | true |
+| -if  | --import-folder=value    | Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed. | true |
+| -ias | --import-as-schema=value | Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo' | true |
+
+### Import module: siard-dk-1007-ext
+
+Same as `siard-dk-1007`, but also accepts LOBs of PDF file type.
+
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -if  | --import-folder=value    | Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed. | true |
+| -ias | --import-as-schema=value | Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo' | true |
+
+### Import module: siard-dk-128
+
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -if  | --import-folder=value    | Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed. | true |
+| -ias | --import-as-schema=value | Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo' | true |
+
+### Import module: siard-dk-128-ext
+
+Same as `siard-dk-128`, but also accepts LOBs of PDF file type.
+
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -if  | --import-folder=value    | Path to (the first) SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 Any additional parts of the archive (eg. with suffixes .2 .3 etc) referenced in the tableIndex.xml will also be processed. | true |
+| -ias | --import-as-schema=value | Name of the database schema to use when importing the SIARDDK archive. Suggested values: PostgreSQL:'public', MySQL:'<name of database>', MSSQL:'dbo' | true |
 
 ### Import module: import-config
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-| -if | --import-file=value       | Path to the import configuration file to be read by the SIARD export module. | false |
+| -if | --import-file=value       | Path to the import configuration file. | false |
 | -ip | --import-parameters=value | Pair of parameters to be resolved in the YAML configuration file. To define a pair use this syntax: key:value;key:value; | false |
 
 ## Available export modules, for the [export module options] part
@@ -175,25 +229,35 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-| -es  | --export-server-name=value    | The name (host name) of the server. | true |
-| -edb | --export-database=value       | The name of the database we'll be accessing. | true |
-| -eu  | --export-username=value       | The name of the user to use in the connection. | true |
-| -ep  | --export-password=value       | The password of the user to use in the connection. | true |
-| -el  | --export-use-integrated-login | Use windows login; by default the SQL Server login is used. | false |
-| -ede | --export-disable-encryption   | Use to turn off encryption in the connection. | false |
-| -ein | --export-instance-name=value  | The name of the instance. | false |
-| -epn | --export-port-number=value    | The port number of the server instance, default is 1433. | false |
+| -es   | --export-server-name=value    | The name (host name) of the server. | true |
+| -edb  | --export-database=value       | The name of the database we'll be accessing. | true |
+| -eu   | --export-username=value       | The name of the user to use in the connection. | false |
+| -ep   | --export-password=value       | The password of the user to use in the connection. | false |
+| -el   | --export-use-integrated-login | Use windows login; by default the SQL Server login is used. | false |
+| -ede  | --export-disable-encryption   | Use to turn off encryption in the connection. | false |
+| -ein  | --export-instance-name=value  | The name of the instance. | false |
+| -epn  | --export-port-number=value    | The port number of the server instance, default is 1433. | false |
+| -essh | --export-ssh                  | Use to perform a SSH remote connection. | false|
+| -esh  | --export-ssh-host=value       | The hostname of the remote server. | false|
+| -esu  | --export-ssh-user=value       | The name of the remote user to use in the SSH connection. | false|
+| -espw | --export-ssh-password=value   | The password of the remote user to use in the SSH connection. | false|
+| -espn | --export-ssh-port=value       | The port number remote server is listening. | false|
 
 ### Export module: mysql
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-| -eh  | --export-hostname=value    |  The hostname of the MySQL server. | true|
-| -edb | --export-database=value    |  The name of the MySQL database. | true|
-| -eu  | --export-username=value    |  The name of the user to use in connection. | true|
-| -ep  | --export-password=value    |  The password of the user to use in connection. | true|
-| -epn | --export-port-number=value |  The port that the MySQL server is listening, default is 3306. | false|
-| -ede | --export-disable-encryption|  Use to turn off encryption in the connection. | false |
+| -eh   | --export-hostname=value     |  The hostname of the MySQL server. | true|
+| -edb  | --export-database=value     |  The name of the MySQL database. | true|
+| -eu   | --export-username=value     |  The name of the user to use in connection. | true|
+| -ep   | --export-password=value     |  The password of the user to use in connection. | true|
+| -epn  | --export-port-number=value  |  The port that the MySQL server is listening, default is 3306. | false|
+| -ede  | --export-disable-encryption |  Use to turn off encryption in the connection. | false |
+| -essh | --export-ssh                | Use to perform a SSH remote connection. | false|
+| -esh  | --export-ssh-host=value     | The hostname of the remote server. | false|
+| -esu  | --export-ssh-user=value     | The name of the remote user to use in the SSH connection. | false|
+| -espw | --export-ssh-password=value | The password of the remote user to use in the SSH connection. | false|
+| -espn | --export-ssh-port=value     | The port number remote server is listening. | false|
 
 ### Export module: oracle
 
@@ -204,19 +268,29 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 | -eu  | --export-username=value      | The name of the user to use in connection. | true |
 | -ep  | --export-password=value      | The password of the user to use in connection. | true |
 | -epn | --export-port-number=value   | The port that the Oracle server is listening. | true |
-| -eal | --export-accept-license      | Declare that you accept OTN License Agreement, which is necessary to use this module. | false |
+| -eal | --export-accept-license      | Declare that you accept OTN License Agreement, which is necessary to use this module. | true |
 | -esc | --export-source-schema=value | The name of the source schema to export to the Oracle database. A schema with this name must exist in the Oracle database and it must be the default tablespace for the specified user. If omitted, the name of the first schema will be used. | false |
+| -essh | --export-ssh                | Use to perform a SSH remote connection. | false|
+| -esh  | --export-ssh-host=value     | The hostname of the remote server. | false|
+| -esu  | --export-ssh-user=value     | The name of the remote user to use in the SSH connection. | false|
+| -espw | --export-ssh-password=value | The password of the remote user to use in the SSH connection. | false|
+| -espn | --export-ssh-port=value     | The port number remote server is listening. | false|
 
 ### Export module: postgresql
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-|-eh  | --export-hostname=value     | The name of the PostgreSQL server host (e.g. localhost). | true|
-|-edb | --export-database=value     | The name of the database to connect to. | true|
-|-eu  | --export-username=value     | The name of the user to use in connection. | true|
-|-ep  | --export-password=value     | The password of the user to use in connection. | true|
-|-ede | --export-disable-encryption | Use to turn off encryption in the connection. | false|
-|-epn | --export-port-number=value  | The port of where the PostgreSQL server is listening, default is 5432. | false|
+| -eh   | --export-hostname=value       | The name of the PostgreSQL server host (e.g. localhost). | true|
+| -edb  | --export-database=value       | The name of the database to connect to. | true|
+| -eu   | --export-username=value       | The name of the user to use in connection. | true|
+| -ep   | --export-password=value       | The password of the user to use in connection. | true|
+| -ede  | --export-disable-encryption   | Use to turn off encryption in the connection. | false|
+| -epn  | --export-port-number=value    | The port of where the PostgreSQL server is listening, default is 5432. | false|
+| -essh | --export-ssh                  | Use to perform a SSH remote connection. | false|
+| -esh  | --export-ssh-host=value       | The hostname of the remote server. | false|
+| -esu  | --export-ssh-user=value       | The name of the remote user to use in the SSH connection. | false|
+| -espw | --export-ssh-password=value   | The password of the remote user to use in the SSH connection. | false|
+| -espn | --export-ssh-port=value       | The port number remote server is listening. | false|
 
 ### Export module: siard-1
 
@@ -236,33 +310,83 @@ Parameters have two interchangeable formats, a longer format for readability (e.
 
 | Short option | Long option | Description | Mandatory |
 |----|----|----|----|
+|-ev|--export-version=value|Choose SIARD version (2.0 or 2.1 or 2.2). Default: latest (2.2).|false|
 |-ef|--export-file=value|Path to SIARD2 archive file.|true|
 |-ec|--export-compress|Use to compress the SIARD2 archive file with deflate method.|false|
 |-ep|--export-pretty-xml|Write human-readable XML.|false|
 |-eel|--export-external-lobs|Saves any LOBs outside the SIARD file.|false|
 |-eelpf|--export-external-lobs-per-folder=value|The maximum number of files present in an external LOB folder. Default: 1000 files.|false|
 |-eelfs|--export-external-lobs-folder-size=value|Divide LOBs across multiple external folders with (approximately) the specified maximum size (in Megabytes). Default: do not divide.|false|
-|-eelblobtl|--export-external-lobs-blob-threshold-limit=value|Keep BLOBs stored inside the SIARD file if the threshold is not exceeded (in bytes). Default: 2000 bytes|false|
-|-eelclobtl|--export-external-lobs-clob-threshold-limit=value|Keep CLOBs stored inside the SIARD file if the threshold is not exceeded (in bytes). Default: 4000 bytes|false|
+|-eelblobtl|--export-external-lobs-blob-threshold-limit=value|Keep BLOBs stored inside the SIARD file if the threshold is not exceeded (in bytes). Default: 2000 bytes.|false|
+|-eelclobtl|--export-external-lobs-clob-threshold-limit=value|Keep CLOBs stored inside the SIARD file if the threshold is not exceeded (in bytes). Default: 4000 bytes.|false|
+|-emdb|--export-meta-dbname=value|SIARD descriptive metadata field: Short database identifier.|false|
 |-emd|--export-meta-description=value|SIARD descriptive metadata field: Description of database meaning and content as a whole.|false|
 |-ema|--export-meta-archiver=value|SIARD descriptive metadata field: Name of the person who carried out the archiving of the database.|false|
-|-emdo|--export-meta-archiver-contact=value|SIARD descriptive metadata field: Owner of the data in the database. The person or institution that, at the time of archiving, has the right to grant usage rights for the data and is responsible for compliance with legal obligations such as data protection guidelines.|false|
-|-emdot|--export-meta-data-owner=value|SIARD descriptive metadata field: Origination period of the data in the database (approximate indication in text form).|false|
+|-emac|--export-meta-archiver-contact=value|SIARD descriptive metadata field: Contact details (telephone, email) of the person who carried out the archiving of the database.|false|
+|-emdo|--export-meta-data-owner=value|SIARD descriptive metadata field: Owner of the data in the database. The person or institution that, at the time of archiving, has the right to grant usage rights for the data and is responsible for compliance with legal obligations such as data protection guidelines.|false|
+|-emdot|--export-meta-data-origin-timespan=value|SIARD descriptive metadata field: Origination period of the data in the database (approximate indication in text form).|false|
 |-emcm|--export-meta-client-machine=value|SIARD descriptive metadata field: DNS name of the (client) computer on which the archiving was carried out.|false|
 |-egml|--export-gml-directory=value|Directory in which to create .gml files from tables with geometry data.|false|
-|-ed|--export-digest|The message digest algorithm for the type of integrity information (Supported MessageDigest algorithms [here](https://docs.oracle.com/javase/8/docs/technotes/guides/security/StandardNames.html#MessageDigest)). Default: SHA-256.|false|
-|-efc|--export-font-case|Define the type of font case for the message digest. Supported font case are: upper case and lower case. Default: lowercase|false|
+|-ed|--export-digest=value|The message digest algorithm for the type of integrity information (Supported MessageDigest algorithms [here](https://docs.oracle.com/javase/8/docs/technotes/guides/security/StandardNames.html#MessageDigest)). Default: SHA-256.|false|
+|-efc|--export-font-case=value|Define the type of font case for the message digest. Supported font case are: upper case and lower case. Default: lowercase.|false|
 
 * Refer to [Store LOBs outside SIARD file](Store-lobs-outside-SIARD) for more information.
 
-### Export module: siard-dk
+### Export module: siard-dk-1007
 
 | Short option | Long option | Description | Mandatory |
 |---|---|---|---|
-|-ef|--export-folder=value|Path to SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.[1-9][0-9].|true|
-|-eai|--export-archiveIndex=value |Path to archiveIndex.xml input file.|false|
-|-eci|--export-contextDocumentationIndex=value|Path to contextDocumentationIndex.xml input file.|false|
-|-ecf|--export-contextDocumentationFolder=value|Path to contextDocumentation folder which should contain the context documentation for the archive.|false|
+| -ef   | --export-folder=value                       | Path to the SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 | true |
+| -eai  | --export-archiveIndex=value                 | Path to archiveIndex.xml input file. | false |
+| -eci  | --export-contextDocumentationIndex=value    | Path to contextDocumentationIndex.xml input file. | false |
+| -ecf  | --export-contextDocumentationFolder=value   | Path to contextDocumentation folder which should contain the context documentation for the archive. | false |
+| -elpf | --export-lobs-per-folder=value              | The maximum number of documents (i.e. folders) present in a docCollection folder (default is 10000). | false |
+| -elfs | --export-lobs-folder-size=value             | The maximum size (in megabytes) of the docCollection folders (default is 1000 MB). | false |
+| -elc  | --export-lob-conversion                     | Enables asynchronous LOB conversion via HTTP. | false |
+| -elce | --export-lob-conversion-endpoint=value      | The API endpoint URL for the LOB conversion service (default is http://localhost:8087). | false |
+| -elcf | --export-lob-conversion-target-format=value | Target MIME type format for the LOB conversion (default is image/tiff). | false |
+
+### Export module: siard-dk-1007-ext
+
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -ef   | --export-folder=value                       | Path to the SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 | true |
+| -eai  | --export-archiveIndex=value                 | Path to archiveIndex.xml input file. | false |
+| -eci  | --export-contextDocumentationIndex=value    | Path to contextDocumentationIndex.xml input file. | false |
+| -ecf  | --export-contextDocumentationFolder=value   | Path to contextDocumentation folder which should contain the context documentation for the archive. | false |
+| -elpf | --export-lobs-per-folder=value              | The maximum number of documents (i.e. folders) present in a docCollection folder (default is 10000). | false |
+| -elfs | --export-lobs-folder-size=value             | The maximum size (in megabytes) of the docCollection folders (default is 1000 MB). | false |
+| -elc  | --export-lob-conversion                     | Enables asynchronous LOB conversion via HTTP. | false |
+| -elce | --export-lob-conversion-endpoint=value      | The API endpoint URL for the LOB conversion service (default is http://localhost:8087). | false |
+| -elcf | --export-lob-conversion-target-format=value | Target MIME type format for the LOB conversion (default is image/tiff). | false |
+
+### Export module: siard-dk-128
+
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -ef   | --export-folder=value                       | Path to the SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 | true |
+| -eai  | --export-archiveIndex=value                 | Path to archiveIndex.xml input file. | false |
+| -eci  | --export-contextDocumentationIndex=value    | Path to contextDocumentationIndex.xml input file. | false |
+| -ecf  | --export-contextDocumentationFolder=value   | Path to contextDocumentation folder which should contain the context documentation for the archive. | false |
+| -elpf | --export-lobs-per-folder=value              | The maximum number of documents (i.e. folders) present in a docCollection folder (default is 10000). | false |
+| -elfs | --export-lobs-folder-size=value             | The maximum size (in megabytes) of the docCollection folders (default is 1000 MB). | false |
+| -elc  | --export-lob-conversion                     | Enables asynchronous LOB conversion via HTTP. | false |
+| -elce | --export-lob-conversion-endpoint=value      | The API endpoint URL for the LOB conversion service (default is http://localhost:8087). | false |
+| -elcf | --export-lob-conversion-target-format=value | Target MIME type format for the LOB conversion (default is image/tiff). | false |
+
+### Export module: siard-dk-128-ext
+
+| Short option | Long option | Description | Mandatory |
+|---|---|---|---|
+| -ef   | --export-folder=value                       | Path to the SIARDDK archive folder. Archive folder name must match the expression AVID.[A-ZÆØÅ]{2,4}.[1-9][0-9]*.1 | true |
+| -eai  | --export-archiveIndex=value                 | Path to archiveIndex.xml input file. | false |
+| -eci  | --export-contextDocumentationIndex=value    | Path to contextDocumentationIndex.xml input file. | false |
+| -ecf  | --export-contextDocumentationFolder=value   | Path to contextDocumentation folder which should contain the context documentation for the archive. | false |
+| -elpf | --export-lobs-per-folder=value              | The maximum number of documents (i.e. folders) present in a docCollection folder (default is 10000). | false |
+| -elfs | --export-lobs-folder-size=value             | The maximum size (in megabytes) of the docCollection folders (default is 1000 MB). | false |
+| -elc  | --export-lob-conversion                     | Enables asynchronous LOB conversion via HTTP. | false |
+| -elce | --export-lob-conversion-endpoint=value      | The API endpoint URL for the LOB conversion service (default is http://localhost:8087). | false |
+| -elcf | --export-lob-conversion-target-format=value | Target MIME type format for the LOB conversion (default is image/tiff). | false |
 
 ### Export module: import-config
 
